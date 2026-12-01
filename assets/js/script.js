@@ -536,7 +536,7 @@ function updateActiveNavLink(sectionId, tabName = null) {
         const linkTab = link.getAttribute('data-tab-target');
         let isActive = false;
         if (sectionId === 'academic' && linkSection === 'academic') {
-            const currentTab = tabName || document.querySelector('.tab-btn.active')?.getAttribute('data-tab') || 'about';
+            const currentTab = tabName || document.querySelector('.tab-content.active')?.id || 'about';
             isActive = linkTab === currentTab;
         } else {
             isActive = linkSection === sectionId && !linkTab;

@@ -372,6 +372,16 @@ button, select { font-family: inherit; }
     padding-left: 36px;
     border-left: 1px solid var(--line);
 }
+.about-experience {
+    margin-top: 48px;
+}
+.about-subhead {
+    margin-bottom: 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
 .about-specs h4 {
     margin-bottom: 14px;
     font-size: 0.78rem;
