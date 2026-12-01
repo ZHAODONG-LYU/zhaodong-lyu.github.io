@@ -872,33 +872,82 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-const harborHero = document.querySelector('.hero-content');
-const harborMotion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-
-function moveHarbor(event) {
-    const bounds = harborHero.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    harborHero.style.setProperty('--harbor-x', `${-20 * x}px`);
-    harborHero.style.setProperty('--harbor-y', `${-14 * y}px`);
-}
-
-function centerHarbor() {
-    harborHero.style.removeProperty('--harbor-x');
-    harborHero.style.removeProperty('--harbor-y');
-}
-
-function syncHarborMotion() {
-    centerHarbor();
-    if (harborMotion.matches) {
-        harborHero.addEventListener('pointermove', moveHarbor);
-    } else {
-        harborHero.removeEventListener('pointermove', moveHarbor);
+// ===== 首页右侧画廊精选切换 =====
+const featuredHeroPhotos = [
+    {
+        title: 'DSC01022',
+        alt: 'White roofline and blue sky in Singapore',
+        theme: 'Singapore',
+        date: '2024-05-19',
+        image: 'assets/images/photography/webp/DSC01022.webp'
+    },
+    {
+        title: 'DSC01015',
+        alt: 'Colorful apartment building in Singapore',
+        theme: 'Singapore',
+        date: '2024-05-19',
+        image: 'assets/images/photography/webp/DSC01015.webp'
+    },
+    {
+        title: 'DSC01028',
+        alt: 'Curving road framed by trees in Singapore',
+        theme: 'Singapore',
+        date: '2024-05-19',
+        image: 'assets/images/photography/webp/DSC01028.webp'
+    },
+    {
+        title: 'DSC01077',
+        alt: 'Tropical canopy against clear sky in Singapore',
+        theme: 'Singapore',
+        date: '2024-05-19',
+        image: 'assets/images/photography/webp/DSC01077.webp'
     }
+];
+
+function initHeroShowcase() {
+    const frame = document.getElementById('hero-frame');
+    const img = document.getElementById('hero-photo');
+    const caption = document.getElementById('hero-photo-caption');
+    const count = document.getElementById('hero-count');
+    const prevBtn = document.getElementById('hero-prev');
+    const nextBtn = document.getElementById('hero-next');
+    if (!frame || !img || featuredHeroPhotos.length === 0) return;
+
+    let heroIndex = 0;
+
+    function renderHeroPhoto(animate = true) {
+        const photo = featuredHeroPhotos[heroIndex];
+        const applyUpdate = () => {
+            img.src = resolveImageUrl(photo.image);
+            img.alt = photo.alt;
+            if (caption) caption.textContent = `${photo.theme} · ${photo.date.slice(0, 4)}`;
+            if (count) count.textContent = `${heroIndex + 1} / ${featuredHeroPhotos.length}`;
+            img.classList.remove('is-switching');
+        };
+
+        if (!animate) {
+            applyUpdate();
+            return;
+        }
+        img.classList.add('is-switching');
+        window.setTimeout(applyUpdate, 120);
+    }
+
+    function stepHero(delta, event) {
+        if (event) event.stopPropagation();
+        heroIndex = (heroIndex + delta + featuredHeroPhotos.length) % featuredHeroPhotos.length;
+        renderHeroPhoto(true);
+    }
+
+    prevBtn?.addEventListener('click', (e) => stepHero(-1, e));
+    nextBtn?.addEventListener('click', (e) => stepHero(1, e));
+
+    frame.addEventListener('click', (e) => {
+        if (e.target.closest('.hero-switcher')) return;
+        openLightbox(featuredHeroPhotos, heroIndex);
+    });
+
+    renderHeroPhoto(false);
 }
 
-if (harborHero) {
-    syncHarborMotion();
-    harborHero.addEventListener('pointerleave', centerHarbor);
-    harborMotion.addEventListener('change', syncHarborMotion);
-}
+initHeroShowcase();

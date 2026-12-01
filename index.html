@@ -6,8 +6,8 @@
     <title>Zhaodong Lyu | Personal Website</title>
     <meta name="description" content="Personal website of Zhaodong Lyu, a PhD student in intelligent transportation and computer engineering, and photography enthusiast.">
     <link rel="preload" href="assets/fonts/InstrumentSans-Latin-Variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/images/background.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="assets/css/style.css?v=20261201-apple-v2">
+    <link rel="preload" href="assets/images/photography/webp/DSC01022.webp" as="image" type="image/webp">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261201-apple-split">
 </head>
 <body>
     <nav class="navbar">
@@ -27,13 +27,43 @@
     </nav>
 
     <section id="home" class="section home-section active">
-        <div class="hero-content">
-            <p class="hero-eyebrow">Southeast University &middot; Monash University</p>
-            <h1 class="hero-title">Hi, I&rsquo;m Zhaodong Lyu.</h1>
-            <p class="hero-subtitle">PhD student in intelligent transportation and computer engineering. Outside the lab, I enjoy travel and photography.</p>
-            <div class="hero-links">
-                <a href="#academic" class="pill-btn pill-primary">Academic Profile</a>
-                <a href="#photography" class="pill-btn pill-glass">Explore Photography</a>
+        <div class="container hero-split">
+            <div class="hero-copy">
+                <p class="hero-kicker">Southeast University &middot; Monash University</p>
+                <h1 class="hero-title">Zhaodong Lyu</h1>
+                <p class="hero-subtitle">PhD student in intelligent transportation and computer engineering, based in Nanjing and Melbourne. Outside the lab, I enjoy travel and photography.</p>
+                <div class="hero-links">
+                    <a href="#academic" class="pill-btn pill-primary">Academic Profile</a>
+                    <a href="assets/cv.pdf" class="pill-btn pill-secondary" download>Download CV</a>
+                </div>
+                <nav class="hero-quick-links" aria-label="Quick links">
+                    <a href="#academic" class="quick-link" data-tab-target="publications">
+                        <span class="quick-link-label">Publications</span>
+                        <span class="quick-link-meta">5 papers <span aria-hidden="true">&rsaquo;</span></span>
+                    </a>
+                    <a href="#photography" class="quick-link">
+                        <span class="quick-link-label">Photography</span>
+                        <span class="quick-link-meta">50 photos <span aria-hidden="true">&rsaquo;</span></span>
+                    </a>
+                    <a href="#contact" class="quick-link">
+                        <span class="quick-link-label">Contact</span>
+                        <span class="quick-link-meta">Email &amp; links <span aria-hidden="true">&rsaquo;</span></span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="hero-gallery">
+                <figure class="hero-frame" id="hero-frame">
+                    <img id="hero-photo" src="assets/images/photography/webp/DSC01022.webp" alt="Architecture in Singapore" decoding="async">
+                    <figcaption class="hero-frame-bar">
+                        <span class="hero-photo-caption" id="hero-photo-caption">Singapore &middot; 2024</span>
+                        <div class="hero-switcher" role="group" aria-label="Switch featured photo">
+                            <button type="button" class="hero-switch-btn" id="hero-prev" aria-label="Previous featured photo">&#8249;</button>
+                            <span class="hero-switch-count" id="hero-count">1 / 4</span>
+                            <button type="button" class="hero-switch-btn" id="hero-next" aria-label="Next featured photo">&#8250;</button>
+                        </div>
+                    </figcaption>
+                </figure>
             </div>
         </div>
     </section>
@@ -327,6 +357,6 @@
         <button type="button" class="lightbox-next" aria-label="Next photo">&#10095;</button>
     </div>
 
-    <script src="assets/js/script.js?v=20261201-apple"></script>
+    <script src="assets/js/script.js?v=20261201-apple-split"></script>
 </body>
 </html>
