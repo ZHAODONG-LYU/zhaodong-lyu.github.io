@@ -28,7 +28,7 @@
     --line: #e2e2e2;
     --line-strong: #000000;
     --white: #ffffff;
-    --font: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --font: "Instrument Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
     --max-width: 1320px;
 }
 
@@ -62,7 +62,7 @@ button, select { font-family: inherit; }
     align-items: flex-start;
     justify-content: space-between;
     gap: 24px;
-    padding: 20px 0 18px;
+    padding: 16px 0 12px;
 }
 .brand-lockup {
     display: inline-flex;
@@ -112,14 +112,25 @@ button, select { font-family: inherit; }
 }
 .util-link:hover { opacity: 0.6; }
 .util-link svg { width: 17px; height: 17px; display: block; }
-.util-lang { letter-spacing: 0.04em; }
+.lang-toggle {
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    padding: 2px 0;
+    transition: opacity 150ms ease;
+}
+.lang-toggle:hover { opacity: 0.55; }
 
 .header-nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    padding: 4px 0 16px;
+    padding: 2px 0 14px;
 }
 .nav-menu {
     display: flex;
@@ -183,7 +194,7 @@ button, select { font-family: inherit; }
 /* Sections */
 .section { display: none; flex: 1 0 auto; padding: 36px 0 84px; }
 .section.active { display: block; }
-.home-section { padding: 0 0 16px; }
+.home-section { padding: 0 0 8px; }
 .home-section.active { display: flex; flex-direction: column; }
 
 /* HSBI Single-Screen Stepped Hero Stage */
@@ -195,8 +206,8 @@ button, select { font-family: inherit; }
 .hsbi-stage {
     position: relative;
     flex: 1;
-    min-height: 320px;
-    max-height: calc(100svh - 235px);
+    min-height: 260px;
+    max-height: calc(100svh - 270px);
     background: #111111;
     overflow: hidden;
     cursor: pointer;

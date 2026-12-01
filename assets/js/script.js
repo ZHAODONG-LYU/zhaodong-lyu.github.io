@@ -704,11 +704,14 @@ function renderGallery(photos) {
     const countEl = document.getElementById('photo-count');
     if (countEl) {
         const total = photos ? photos.length : 0;
-        countEl.textContent = `${total} ${total === 1 ? 'photo' : 'photos'}`;
+        countEl.textContent = currentLang === 'zh'
+            ? `共 ${total} 张照片`
+            : `${total} ${total === 1 ? 'photo' : 'photos'}`;
     }
 
     if (!photos || photos.length === 0) {
-        gallery.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--ink-muted);">No matching photos found</p>';
+        const emptyMsg = currentLang === 'zh' ? '没有找到符合条件的照片' : 'No matching photos found';
+        gallery.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--ink-muted);">${emptyMsg}</p>`;
         return;
     }
 
@@ -891,39 +894,226 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
+// ===== 中英文双语切换（EN / 中文）=====
+const I18N = {
+    en: {
+        'page.title': 'Zhaodong Lyu | Personal Website',
+        'brand.name': 'Zhaodong Lyu',
+        'brand.affil': 'Southeast University<br>Monash University',
+        'util.cv': 'CV',
+        'lang.button': '中文',
+        'nav.home': 'Home',
+        'nav.about': 'About',
+        'nav.research': 'Research',
+        'nav.publications': 'Publications',
+        'nav.photography': 'Photography',
+        'nav.contact': 'Contact',
+        'academic.title': 'Academic',
+        'academic.subtitle': 'Background, research interests, selected publications, and experience.',
+        'academic.downloadCv': 'Download CV ↓',
+        'tab.about': 'About',
+        'tab.research': 'Research',
+        'tab.publications': 'Publications',
+        'tab.experience': 'Experience',
+        'about.name': 'Zhaodong Lyu',
+        'about.p1': 'I am a dual-degree PhD student at Southeast University and Monash University, working on intelligent transportation and efficient computing systems.',
+        'about.p2': 'Previously, I received my B.S. in Communication Engineering from Hunan University in 2021 and my M.S. in Electrical Engineering from ShanghaiTech University in 2024.',
+        'about.profile': 'Profile',
+        'spec.name': 'Name',
+        'spec.nameVal': 'Zhaodong Lyu (Jordon)',
+        'spec.affil': 'Affiliation',
+        'spec.affilVal': 'Southeast University / Monash University',
+        'spec.loc': 'Location',
+        'spec.locVal': 'Nanjing, China / Melbourne, Australia',
+        'spec.interests': 'Interests',
+        'spec.interestsVal': 'Intelligent transportation, computer engineering, system optimization',
+        'spec.email': 'Email',
+        'res.1.title': 'Efficient Computing for Transportation Systems',
+        'res.1.desc': 'Improving the speed, responsiveness, and energy efficiency of software and computing systems used in modern transportation.',
+        'res.1.t1': 'Transportation Systems',
+        'res.1.t2': 'Algorithm Optimization',
+        'res.1.t3': 'Energy Efficiency',
+        'res.2.title': 'Low-Power Digital System Design',
+        'res.2.desc': 'Building clean, modular digital architectures and automated design workflows to make computing systems smaller and more energy-efficient.',
+        'res.2.t1': 'Digital Design',
+        'res.2.t2': 'Design Automation',
+        'res.2.t3': 'Low-Power Systems',
+        'exp.1.title': 'Research Assistant, Southeast University',
+        'exp.1.term': 'Spring 2025 – Fall 2025',
+        'exp.1.desc': 'Performance optimization and evaluation for intelligent transportation algorithms.',
+        'exp.2.title': 'Research Assistant, ShanghaiTech University',
+        'exp.2.term': 'Fall 2024 – Spring 2025',
+        'exp.2.desc': 'Computer vision defect inspection and modular digital system prototyping.',
+        'photo.title': 'Photography',
+        'photo.subtitle': 'Photos from my travels and everyday life.',
+        'photo.location': 'Location',
+        'photo.allLocations': 'All locations',
+        'photo.year': 'Year',
+        'photo.allYears': 'All years',
+        'photo.newest': 'Newest',
+        'photo.oldest': 'Oldest',
+        'photo.byLocation': 'Location',
+        'contact.title': 'Contact',
+        'contact.subtitle': 'Reach out by email or connect on academic and developer platforms.',
+        'contact.email': 'Email',
+        'contact.linkedin': 'LinkedIn',
+        'footer.copy': '© 2026 Zhaodong Lyu'
+    },
+    zh: {
+        'page.title': '吕朝栋 | 个人主页',
+        'brand.name': '吕朝栋',
+        'brand.affil': '东南大学<br>莫纳什大学',
+        'util.cv': '简历',
+        'lang.button': 'EN',
+        'nav.home': '首页',
+        'nav.about': '关于',
+        'nav.research': '研究',
+        'nav.publications': '论文',
+        'nav.photography': '摄影',
+        'nav.contact': '联系',
+        'academic.title': '学术',
+        'academic.subtitle': '教育背景、研究方向、论文发表与科研经历。',
+        'academic.downloadCv': '下载简历 ↓',
+        'tab.about': '关于',
+        'tab.research': '研究',
+        'tab.publications': '论文',
+        'tab.experience': '经历',
+        'about.name': '吕朝栋',
+        'about.p1': '东南大学与莫纳什大学联合培养博士研究生，主要关注智能交通与高效计算系统。',
+        'about.p2': '此前于 2021 年获湖南大学通信工程学士学位，于 2024 年获上海科技大学电子工程硕士学位。',
+        'about.profile': '基本信息',
+        'spec.name': '姓名',
+        'spec.nameVal': '吕朝栋 (Jordon)',
+        'spec.affil': '院校',
+        'spec.affilVal': '东南大学 / 莫纳什大学',
+        'spec.loc': '地点',
+        'spec.locVal': '中国南京 / 澳大利亚墨尔本',
+        'spec.interests': '方向',
+        'spec.interestsVal': '智能交通、计算机工程、系统优化',
+        'spec.email': '邮箱',
+        'res.1.title': '面向交通系统的高效计算',
+        'res.1.desc': '聚焦现代交通场景下软件与计算系统的运行效率、响应速度与能耗优化。',
+        'res.1.t1': '智能交通系统',
+        'res.1.t2': '算法优化',
+        'res.1.t3': '能效提升',
+        'res.2.title': '低功耗数字系统设计',
+        'res.2.desc': '探索模块化数字架构与自动化设计流程，构建更紧凑、低功耗的计算平台。',
+        'res.2.t1': '数字系统设计',
+        'res.2.t2': '设计自动化',
+        'res.2.t3': '低功耗计算',
+        'exp.1.title': '研究助理，东南大学',
+        'exp.1.term': '2025 春季 – 2025 秋季',
+        'exp.1.desc': '从事智能交通算法的性能优化与系统评测。',
+        'exp.2.title': '研究助理，上海科技大学',
+        'exp.2.term': '2024 秋季 – 2025 春季',
+        'exp.2.desc': '从事计算机视觉缺陷检测与模块化数字系统原型开发。',
+        'photo.title': '摄影',
+        'photo.subtitle': '旅途与日常的光影记录。',
+        'photo.location': '地点',
+        'photo.allLocations': '全部地点',
+        'photo.year': '年份',
+        'photo.allYears': '全部年份',
+        'photo.newest': '最新',
+        'photo.oldest': '最早',
+        'photo.byLocation': '按地点',
+        'contact.title': '联系',
+        'contact.subtitle': '欢迎通过邮件联系，或在以下学术与代码平台找到我。',
+        'contact.email': '邮箱',
+        'contact.linkedin': '领英',
+        'footer.copy': '© 2026 吕朝栋'
+    }
+};
+
+let currentLang = 'en';
+try {
+    const savedLang = window.localStorage.getItem('site-lang');
+    if (savedLang === 'zh' || savedLang === 'en') currentLang = savedLang;
+} catch {}
+
+let refreshHeroCaption = () => {};
+
+function applyLanguage(lang) {
+    currentLang = lang === 'zh' ? 'zh' : 'en';
+    const dict = I18N[currentLang];
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+    document.title = dict['page.title'];
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+            el.textContent = dict[key];
+        }
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+            el.innerHTML = dict[key];
+        }
+    });
+
+    const toggleBtn = document.getElementById('lang-toggle');
+    if (toggleBtn) {
+        toggleBtn.textContent = dict['lang.button'];
+        toggleBtn.setAttribute('aria-label', currentLang === 'zh' ? 'Switch to English' : '切换为中文');
+    }
+
+    refreshHeroCaption();
+    applyFilters();
+
+    try {
+        window.localStorage.setItem('site-lang', currentLang);
+    } catch {}
+}
+
+document.getElementById('lang-toggle')?.addEventListener('click', () => {
+    applyLanguage(currentLang === 'en' ? 'zh' : 'en');
+});
+
 // ===== HSBI 风格首页宽屏画廊切换 =====
 const featuredHeroPhotos = [
     {
-        title: 'DSC01043',
-        caption: 'Zhaodong Lyu — PhD student in intelligent transportation & computer engineering · Singapore',
-        alt: 'Architectural canopy and towers in Singapore',
+        title: 'DSC01021',
+        caption: {
+            en: 'Light & Shadow, Singapore · 2024',
+            zh: '光影与建筑，新加坡 · 2024'
+        },
+        alt: 'Light and shadow on white architecture in Singapore',
         theme: 'Singapore',
         date: '2024-05-19',
-        image: 'assets/images/photography/webp/DSC01043.webp'
+        image: 'assets/images/photography/webp/DSC01021.webp'
     },
     {
-        title: 'DSC01048',
-        caption: 'Timber structure & light · Singapore, 2024',
-        alt: 'Wooden architectural pergola and blue awning in Singapore',
+        title: 'DSC01056',
+        caption: {
+            en: 'Cableway, Singapore · 2024',
+            zh: '晴空缆车，新加坡 · 2024'
+        },
+        alt: 'Minimalist cable car against clear blue sky in Singapore',
         theme: 'Singapore',
         date: '2024-05-19',
-        image: 'assets/images/photography/webp/DSC01048.webp'
+        image: 'assets/images/photography/webp/DSC01056.webp'
     },
     {
-        title: 'DSC01018',
-        caption: 'After the rain · Singapore, 2024',
-        alt: 'Umbrella silhouette with palms and skyline in Singapore',
+        title: 'DSC01079',
+        caption: {
+            en: 'Spider Lily, Singapore · 2024',
+            zh: '水鬼蕉，新加坡 · 2024'
+        },
+        alt: 'White spider lily against deep green foliage in Singapore',
         theme: 'Singapore',
         date: '2024-05-19',
-        image: 'assets/images/photography/webp/DSC01018.webp'
+        image: 'assets/images/photography/webp/DSC01079.webp'
     },
     {
-        title: 'DSC01035',
-        caption: 'Courtyard geometry · Singapore, 2024',
-        alt: 'Circular garden courtyard with walking figure in Singapore',
+        title: 'DSC01134',
+        caption: {
+            en: 'Sentosa Coast, Singapore · 2024',
+            zh: '圣淘沙海岸，新加坡 · 2024'
+        },
+        alt: 'Twin palm trees on Sentosa beach in Singapore',
         theme: 'Singapore',
         date: '2024-05-19',
-        image: 'assets/images/photography/webp/DSC01035.webp'
+        image: 'assets/images/photography/webp/DSC01134.webp'
     }
 ];
 
@@ -938,12 +1128,20 @@ function initHeroShowcase() {
 
     let heroIndex = 0;
 
+    function updateCaptionOnly() {
+        const photo = featuredHeroPhotos[heroIndex];
+        if (caption && photo) {
+            caption.textContent = photo.caption[currentLang] || photo.caption.en;
+        }
+    }
+    refreshHeroCaption = updateCaptionOnly;
+
     function renderHeroPhoto(animate = true) {
         const photo = featuredHeroPhotos[heroIndex];
         const applyUpdate = () => {
             img.src = resolveImageUrl(photo.image);
             img.alt = photo.alt;
-            if (caption) caption.textContent = photo.caption;
+            updateCaptionOnly();
             if (count) count.textContent = `${heroIndex + 1} / ${featuredHeroPhotos.length}`;
             img.classList.remove('is-switching');
         };
@@ -973,3 +1171,4 @@ function initHeroShowcase() {
 }
 
 initHeroShowcase();
+applyLanguage(currentLang);
