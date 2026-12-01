@@ -372,8 +372,9 @@ button, select { font-family: inherit; }
     padding-left: 36px;
     border-left: 1px solid var(--line);
 }
+.about-main { min-width: 0; }
 .about-experience {
-    margin-top: 48px;
+    margin-top: 36px;
 }
 .about-subhead {
     margin-bottom: 14px;
@@ -381,6 +382,11 @@ button, select { font-family: inherit; }
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+}
+.about-experience .swiss-row {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px 0;
 }
 .about-specs h4 {
     margin-bottom: 14px;
