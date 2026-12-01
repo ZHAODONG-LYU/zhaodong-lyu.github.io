@@ -59,7 +59,7 @@ jobs:
           cp -R index.html index_old.html .nojekyll assets _site/
 
       - name: Upload static site
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
