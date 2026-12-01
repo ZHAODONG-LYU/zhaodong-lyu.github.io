@@ -2,8 +2,8 @@
 // 当前批次照片的 theme（地点），与页面上 Filter by Theme 选项一致。运行 scripts/generate_photography_data.py 时会读取此值。
 const PHOTOGRAPHY_DEFAULT_THEME = "Singapore";
 
-// 每张图：id, title, theme, date, year, month, image。theme 可选值见上方注释或页面的 Filter by Theme。
-// 添加新图：1) 把图片放到 assets/images/photography/  2) 运行 python3 scripts/generate_photography_data.py --update
+// 每张图：id, title, theme, date, year, month, thumb, image。theme 可选值见上方注释或页面的 Filter by Theme。
+// 添加新图：1) 把图片放到 assets/images/photography/  2) 运行 python3 scripts/generate_photography_data.py --update（自动生成 WebP 缩略图与高清图）
 const photographyData = [
     {
         id: 1,
@@ -12,7 +12,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01015.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01015.webp",
+        image: "assets/images/photography/webp/DSC01015.webp"
     },
     {
         id: 2,
@@ -21,7 +22,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01016.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01016.webp",
+        image: "assets/images/photography/webp/DSC01016.webp"
     },
     {
         id: 3,
@@ -30,7 +32,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01017.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01017.webp",
+        image: "assets/images/photography/webp/DSC01017.webp"
     },
     {
         id: 4,
@@ -39,7 +42,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01018.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01018.webp",
+        image: "assets/images/photography/webp/DSC01018.webp"
     },
     {
         id: 5,
@@ -48,7 +52,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01019.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01019.webp",
+        image: "assets/images/photography/webp/DSC01019.webp"
     },
     {
         id: 6,
@@ -57,7 +62,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01020.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01020.webp",
+        image: "assets/images/photography/webp/DSC01020.webp"
     },
     {
         id: 7,
@@ -66,7 +72,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01021.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01021.webp",
+        image: "assets/images/photography/webp/DSC01021.webp"
     },
     {
         id: 8,
@@ -75,7 +82,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01022.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01022.webp",
+        image: "assets/images/photography/webp/DSC01022.webp"
     },
     {
         id: 9,
@@ -84,7 +92,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01023.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01023.webp",
+        image: "assets/images/photography/webp/DSC01023.webp"
     },
     {
         id: 10,
@@ -93,7 +102,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01024.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01024.webp",
+        image: "assets/images/photography/webp/DSC01024.webp"
     },
     {
         id: 11,
@@ -102,7 +112,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01025.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01025.webp",
+        image: "assets/images/photography/webp/DSC01025.webp"
     },
     {
         id: 12,
@@ -111,7 +122,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01027.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01027.webp",
+        image: "assets/images/photography/webp/DSC01027.webp"
     },
     {
         id: 13,
@@ -120,7 +132,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01028.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01028.webp",
+        image: "assets/images/photography/webp/DSC01028.webp"
     },
     {
         id: 14,
@@ -129,7 +142,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01029.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01029.webp",
+        image: "assets/images/photography/webp/DSC01029.webp"
     },
     {
         id: 15,
@@ -138,7 +152,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01033.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01033.webp",
+        image: "assets/images/photography/webp/DSC01033.webp"
     },
     {
         id: 16,
@@ -147,7 +162,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01034.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01034.webp",
+        image: "assets/images/photography/webp/DSC01034.webp"
     },
     {
         id: 17,
@@ -156,7 +172,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01035.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01035.webp",
+        image: "assets/images/photography/webp/DSC01035.webp"
     },
     {
         id: 18,
@@ -165,7 +182,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01037.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01037.webp",
+        image: "assets/images/photography/webp/DSC01037.webp"
     },
     {
         id: 19,
@@ -174,7 +192,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01039.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01039.webp",
+        image: "assets/images/photography/webp/DSC01039.webp"
     },
     {
         id: 20,
@@ -183,7 +202,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01040.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01040.webp",
+        image: "assets/images/photography/webp/DSC01040.webp"
     },
     {
         id: 21,
@@ -192,7 +212,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01041.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01041.webp",
+        image: "assets/images/photography/webp/DSC01041.webp"
     },
     {
         id: 22,
@@ -201,7 +222,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01043.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01043.webp",
+        image: "assets/images/photography/webp/DSC01043.webp"
     },
     {
         id: 23,
@@ -210,7 +232,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01044.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01044.webp",
+        image: "assets/images/photography/webp/DSC01044.webp"
     },
     {
         id: 24,
@@ -219,7 +242,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01048.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01048.webp",
+        image: "assets/images/photography/webp/DSC01048.webp"
     },
     {
         id: 25,
@@ -228,7 +252,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01049.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01049.webp",
+        image: "assets/images/photography/webp/DSC01049.webp"
     },
     {
         id: 26,
@@ -237,7 +262,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01050.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01050.webp",
+        image: "assets/images/photography/webp/DSC01050.webp"
     },
     {
         id: 27,
@@ -246,7 +272,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01051.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01051.webp",
+        image: "assets/images/photography/webp/DSC01051.webp"
     },
     {
         id: 28,
@@ -255,7 +282,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01052.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01052.webp",
+        image: "assets/images/photography/webp/DSC01052.webp"
     },
     {
         id: 29,
@@ -264,7 +292,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01053.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01053.webp",
+        image: "assets/images/photography/webp/DSC01053.webp"
     },
     {
         id: 30,
@@ -273,7 +302,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01054.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01054.webp",
+        image: "assets/images/photography/webp/DSC01054.webp"
     },
     {
         id: 31,
@@ -282,7 +312,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01056.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01056.webp",
+        image: "assets/images/photography/webp/DSC01056.webp"
     },
     {
         id: 32,
@@ -291,7 +322,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01058.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01058.webp",
+        image: "assets/images/photography/webp/DSC01058.webp"
     },
     {
         id: 33,
@@ -300,7 +332,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01077.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01077.webp",
+        image: "assets/images/photography/webp/DSC01077.webp"
     },
     {
         id: 34,
@@ -309,7 +342,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01079.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01079.webp",
+        image: "assets/images/photography/webp/DSC01079.webp"
     },
     {
         id: 35,
@@ -318,7 +352,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01114.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01114.webp",
+        image: "assets/images/photography/webp/DSC01114.webp"
     },
     {
         id: 36,
@@ -327,7 +362,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01119.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01119.webp",
+        image: "assets/images/photography/webp/DSC01119.webp"
     },
     {
         id: 37,
@@ -336,7 +372,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01120.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01120.webp",
+        image: "assets/images/photography/webp/DSC01120.webp"
     },
     {
         id: 38,
@@ -345,7 +382,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01121.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01121.webp",
+        image: "assets/images/photography/webp/DSC01121.webp"
     },
     {
         id: 39,
@@ -354,7 +392,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01124.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01124.webp",
+        image: "assets/images/photography/webp/DSC01124.webp"
     },
     {
         id: 40,
@@ -363,7 +402,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01128.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01128.webp",
+        image: "assets/images/photography/webp/DSC01128.webp"
     },
     {
         id: 41,
@@ -372,7 +412,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01131.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01131.webp",
+        image: "assets/images/photography/webp/DSC01131.webp"
     },
     {
         id: 42,
@@ -381,7 +422,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01133.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01133.webp",
+        image: "assets/images/photography/webp/DSC01133.webp"
     },
     {
         id: 43,
@@ -390,7 +432,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01134.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01134.webp",
+        image: "assets/images/photography/webp/DSC01134.webp"
     },
     {
         id: 44,
@@ -399,7 +442,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01140.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01140.webp",
+        image: "assets/images/photography/webp/DSC01140.webp"
     },
     {
         id: 45,
@@ -408,7 +452,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01144.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01144.webp",
+        image: "assets/images/photography/webp/DSC01144.webp"
     },
     {
         id: 46,
@@ -417,7 +462,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01157.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01157.webp",
+        image: "assets/images/photography/webp/DSC01157.webp"
     },
     {
         id: 47,
@@ -426,7 +472,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01158.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01158.webp",
+        image: "assets/images/photography/webp/DSC01158.webp"
     },
     {
         id: 48,
@@ -435,7 +482,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01162.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01162.webp",
+        image: "assets/images/photography/webp/DSC01162.webp"
     },
     {
         id: 49,
@@ -444,7 +492,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01163.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01163.webp",
+        image: "assets/images/photography/webp/DSC01163.webp"
     },
     {
         id: 50,
@@ -453,7 +502,8 @@ const photographyData = [
         date: "2024-05-19",
         year: 2024,
         month: 5,
-        image: "assets/images/photography/DSC01166.JPG"
+        thumb: "assets/images/photography/thumbs/DSC01166.webp",
+        image: "assets/images/photography/webp/DSC01166.webp"
     },
 ];
 
@@ -637,9 +687,10 @@ function renderGallery(photos) {
         item.className = 'gallery-item';
 
         const img = document.createElement('img');
-        img.src = resolveImageUrl(photo.image);
+        img.src = resolveImageUrl(photo.thumb || photo.image);
         img.alt = photo.title;
         img.loading = 'lazy';
+        img.decoding = 'async';
 
         const overlay = document.createElement('div');
         overlay.className = 'gallery-overlay';
@@ -681,6 +732,21 @@ function closeLightbox() {
     document.body.classList.remove('lightbox-open');
 }
 
+function preloadLightboxNeighbors() {
+    const total = currentLightboxPhotos.length;
+    if (total <= 1) return;
+    const neighborIndices = [
+        (currentLightboxIndex + 1) % total,
+        (currentLightboxIndex - 1 + total) % total,
+    ];
+    neighborIndices.forEach(idx => {
+        const neighbor = currentLightboxPhotos[idx];
+        if (!neighbor) return;
+        const preload = new Image();
+        preload.src = resolveImageUrl(neighbor.image);
+    });
+}
+
 function updateLightbox() {
     if (currentLightboxPhotos.length === 0) return;
     const photo = currentLightboxPhotos[currentLightboxIndex];
@@ -693,6 +759,7 @@ function updateLightbox() {
     }
     lightbox.querySelector('.lightbox-title').textContent = photo.title;
     lightbox.querySelector('.lightbox-meta').textContent = `${photo.theme} · ${formatDate(photo.date)}`;
+    preloadLightboxNeighbors();
 }
 
 function nextImage() {
