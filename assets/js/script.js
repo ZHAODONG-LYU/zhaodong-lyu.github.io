@@ -460,28 +460,77 @@ const photographyData = [
 // ===== 导航和部分切换 =====
 // 注意：事件监听器在 DOMContentLoaded 中绑定
 
-function navigateToSection(sectionId) {
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('.nav-menu');
+
+function setMobileMenuOpen(isOpen) {
+    if (!navMenu) return;
+    navMenu.classList.toggle('active', isOpen);
+    if (hamburger) hamburger.setAttribute('aria-expanded', String(isOpen));
+}
+
+function getSectionIdFromHash() {
+    const hash = window.location.hash.replace(/^#/, '').trim();
+    if (hash) {
+        const target = document.getElementById(hash);
+        if (target && target.classList.contains('section')) {
+            return hash;
+        }
+    }
+    return 'home';
+}
+
+function navigateToSection(sectionId, options = {}) {
+    const { updateHash = true, scrollTop = true } = options;
     const section = document.getElementById(sectionId);
-    if (!section) return;
+    if (!section || !section.classList.contains('section')) return false;
+
+    closeLightbox();
+    setMobileMenuOpen(false);
+
     document.querySelector('.navbar')?.classList.toggle('home-nav', sectionId === 'home');
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     section.classList.add('active');
     document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
     const navLink = document.querySelector(`[data-section="${sectionId}"]`);
     if (navLink) navLink.classList.add('active');
-    // 切到摄影时只切换显示，画廊已在 DOMContentLoaded 中渲染
-    if (sectionId === 'photography') currentPhotos = [...photographyData];
+
+    if (updateHash) {
+        const targetHash = `#${sectionId}`;
+        const alreadyDefaultHome = sectionId === 'home' && window.location.hash === '';
+        if (!alreadyDefaultHome && window.location.hash !== targetHash) {
+            if (window.history && typeof window.history.pushState === 'function') {
+                window.history.pushState(null, '', targetHash);
+            } else {
+                window.location.hash = targetHash;
+            }
+        }
+    }
+
+    if (scrollTop) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    return true;
 }
 
 // ===== 汉堡菜单切换 =====
-const hamburger = document.querySelector('.hamburger');
-if (hamburger) hamburger.addEventListener('click', () => {
-    document.querySelector('.nav-menu')?.classList.toggle('active');
-});
-if (hamburger) hamburger.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        document.querySelector('.nav-menu')?.classList.toggle('active');
+if (hamburger) {
+    hamburger.addEventListener('click', () => {
+        setMobileMenuOpen(!navMenu?.classList.contains('active'));
+    });
+    hamburger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setMobileMenuOpen(!navMenu?.classList.contains('active'));
+        }
+    });
+}
+
+document.addEventListener('click', (e) => {
+    if (!navMenu?.classList.contains('active')) return;
+    const navbar = document.querySelector('.navbar');
+    if (navbar && !navbar.contains(e.target)) {
+        setMobileMenuOpen(false);
     }
 });
 
@@ -489,14 +538,14 @@ if (hamburger) hamburger.addEventListener('keydown', (e) => {
 document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
         const tabName = btn.getAttribute('data-tab');
-        
-        // 移除活跃类
+        const targetContent = tabName ? document.getElementById(tabName) : null;
+        if (!targetContent) return;
+
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-        
-        // 添加活跃类
+
         btn.classList.add('active');
-        document.getElementById(tabName).classList.add('active');
+        targetContent.classList.add('active');
     });
 });
 
@@ -522,7 +571,7 @@ function applyFilters() {
     currentPhotos = photographyData.filter(photo => {
         const themeMatch = !themeFilter || String(photo.theme || '').trim() === themeFilter;
         const yearNum = yearFilter ? parseInt(yearFilter, 10) : NaN;
-        const yearMatch = isNaN(yearNum) || Number(photo.year) === yearNum;
+        const yearMatch = Number.isNaN(yearNum) || Number(photo.year) === yearNum;
         return themeMatch && yearMatch;
     });
 
@@ -552,20 +601,24 @@ sortBtns.forEach(btn => {
 });
 
 function applySorting(sortType) {
-    let sorted = [...currentPhotos];
-    
-    switch(sortType) {
+    const sorted = [...currentPhotos];
+
+    switch (sortType) {
         case 'date-desc':
-            sorted.sort((a, b) => new Date(b.date) - new Date(a.date));
+            sorted.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || (a.id - b.id));
             break;
         case 'date-asc':
-            sorted.sort((a, b) => new Date(a.date) - new Date(b.date));
+            sorted.sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')) || (a.id - b.id));
             break;
         case 'theme':
-            sorted.sort((a, b) => a.theme.localeCompare(b.theme));
+            sorted.sort((a, b) =>
+                String(a.theme || '').localeCompare(String(b.theme || '')) ||
+                String(b.date || '').localeCompare(String(a.date || '')) ||
+                (a.id - b.id)
+            );
             break;
     }
-    
+
     renderGallery(sorted);
 }
 
@@ -580,18 +633,31 @@ function renderGallery(photos) {
     }
 
     photos.forEach((photo, index) => {
-        const imgUrl = resolveImageUrl(photo.image);
         const item = document.createElement('div');
         item.className = 'gallery-item';
-        item.innerHTML = `
-            <img src="${imgUrl}" alt="${photo.title}" loading="lazy">
-            <div class="gallery-overlay">
-                <div class="gallery-info">
-                    <div class="gallery-title">${photo.title}</div>
-                    <div class="gallery-date">${photo.theme} · ${formatDate(photo.date)}</div>
-                </div>
-            </div>
-        `;
+
+        const img = document.createElement('img');
+        img.src = resolveImageUrl(photo.image);
+        img.alt = photo.title;
+        img.loading = 'lazy';
+
+        const overlay = document.createElement('div');
+        overlay.className = 'gallery-overlay';
+
+        const info = document.createElement('div');
+        info.className = 'gallery-info';
+
+        const title = document.createElement('div');
+        title.className = 'gallery-title';
+        title.textContent = photo.title;
+
+        const date = document.createElement('div');
+        date.className = 'gallery-date';
+        date.textContent = `${photo.theme} · ${formatDate(photo.date)}`;
+
+        info.append(title, date);
+        overlay.append(info);
+        item.append(img, overlay);
         item.addEventListener('click', () => openLightbox(photos, index));
         gallery.appendChild(item);
     });
@@ -602,38 +668,51 @@ let currentLightboxPhotos = [];
 let currentLightboxIndex = 0;
 
 function openLightbox(photos, index) {
+    if (!photos || photos.length === 0) return;
     currentLightboxPhotos = photos;
-    currentLightboxIndex = index;
+    currentLightboxIndex = Math.max(0, Math.min(index, photos.length - 1));
     updateLightbox();
-    document.getElementById('lightbox').classList.add('active');
+    document.getElementById('lightbox')?.classList.add('active');
+    document.body.classList.add('lightbox-open');
 }
 
 function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('active');
+    document.getElementById('lightbox')?.classList.remove('active');
+    document.body.classList.remove('lightbox-open');
 }
 
 function updateLightbox() {
+    if (currentLightboxPhotos.length === 0) return;
     const photo = currentLightboxPhotos[currentLightboxIndex];
     const lightbox = document.getElementById('lightbox');
-    lightbox.querySelector('.lightbox-image').src = resolveImageUrl(photo.image);
+    if (!lightbox || !photo) return;
+    const img = lightbox.querySelector('.lightbox-image');
+    if (img) {
+        img.src = resolveImageUrl(photo.image);
+        img.alt = photo.title;
+    }
     lightbox.querySelector('.lightbox-title').textContent = photo.title;
     lightbox.querySelector('.lightbox-meta').textContent = `${photo.theme} · ${formatDate(photo.date)}`;
 }
 
 function nextImage() {
+    if (currentLightboxPhotos.length === 0) return;
     currentLightboxIndex = (currentLightboxIndex + 1) % currentLightboxPhotos.length;
     updateLightbox();
 }
 
 function previousImage() {
+    if (currentLightboxPhotos.length === 0) return;
     currentLightboxIndex = (currentLightboxIndex - 1 + currentLightboxPhotos.length) % currentLightboxPhotos.length;
     updateLightbox();
 }
 
-document.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+document.querySelector('.lightbox-close')?.addEventListener('click', closeLightbox);
+document.querySelector('.lightbox-prev')?.addEventListener('click', previousImage);
+document.querySelector('.lightbox-next')?.addEventListener('click', nextImage);
 
-document.getElementById('lightbox').addEventListener('click', (e) => {
-    if (e.target === document.getElementById('lightbox')) {
+document.getElementById('lightbox')?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) {
         closeLightbox();
     }
 });
@@ -641,16 +720,26 @@ document.getElementById('lightbox').addEventListener('click', (e) => {
 // 键盘导航
 document.addEventListener('keydown', (e) => {
     const lightbox = document.getElementById('lightbox');
-    if (!lightbox.classList.contains('active')) return;
-    
-    if (e.key === 'ArrowLeft') previousImage();
-    if (e.key === 'ArrowRight') nextImage();
-    if (e.key === 'Escape') closeLightbox();
+    if (lightbox?.classList.contains('active')) {
+        if (e.key === 'ArrowLeft') previousImage();
+        if (e.key === 'ArrowRight') nextImage();
+        if (e.key === 'Escape') closeLightbox();
+        return;
+    }
+
+    if (e.key === 'Escape' && navMenu?.classList.contains('active')) {
+        setMobileMenuOpen(false);
+    }
 });
 
 // ===== 工具函数 =====
 function formatDate(dateString) {
-    const date = new Date(dateString);
+    const trimmed = String(dateString || '').trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+        return trimmed;
+    }
+    const date = new Date(trimmed);
+    if (Number.isNaN(date.getTime())) return trimmed;
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const day = String(date.getDate()).padStart(2, '0');
@@ -660,42 +749,39 @@ function formatDate(dateString) {
 // ===== 页面加载初始化 =====
 document.addEventListener('DOMContentLoaded', () => {
     // 年份下拉保留 HTML 中的完整列表（2019–2026），之后有新照片年份可直接用
-    currentPhotos = [...photographyData];
     setupPhotographyFilters();
+    applyFilters();
 
-    // 只在此处渲染摄影画廊一次（索引与图片路径统一由 renderGallery 处理）
-    const initialList = [...photographyData].sort((a, b) => new Date(b.date) - new Date(a.date));
-    renderGallery(initialList);
+    // 按当前 URL Hash 初始化板块（支持直达链接与刷新保持）
+    navigateToSection(getSectionIdFromHash(), { updateHash: false, scrollTop: false });
 
-    // 默认显示首页
-    navigateToSection('home');
-    
+    const syncFromLocation = () => {
+        navigateToSection(getSectionIdFromHash(), { updateHash: false, scrollTop: true });
+    };
+    window.addEventListener('hashchange', syncFromLocation);
+    window.addEventListener('popstate', syncFromLocation);
+
     // 处理导航栏链接
     document.querySelectorAll('.nav-link').forEach(link => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
             const sectionId = link.getAttribute('data-section');
             navigateToSection(sectionId);
-            
-            // 关闭汉堡菜单
-            const navMenu = document.querySelector('.nav-menu');
-            navMenu.classList.remove('active');
         });
     });
-    
-    // 处理所有其他锚点链接（包括首页按钮）
+
+    // 处理所有其他锚点链接（包括品牌标题与首页按钮）
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        // 跳过已经处理的导航栏链接
         if (anchor.classList.contains('nav-link')) return;
-        
+
         anchor.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
             if (href === '#' || href === '') return;
-            
-            const sectionId = href.substring(1); // 移除 # 号
+
+            const sectionId = href.substring(1);
             const section = document.getElementById(sectionId);
-            
-            if (section) {
+
+            if (section && section.classList.contains('section')) {
                 e.preventDefault();
                 navigateToSection(sectionId);
             }

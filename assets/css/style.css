@@ -194,9 +194,10 @@ button, select { font-family: inherit; }
 .social-links a { display: inline-grid; width: 28px; height: 28px; place-items: center; border: 1px solid rgba(255, 255, 255, 0.65); color: var(--white); text-decoration: none; transition: background 160ms ease, color 160ms ease; }
 .social-links a:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
 
+body.lightbox-open { overflow: hidden; }
 .lightbox { position: fixed; z-index: 2000; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(12, 14, 13, 0.96); }
 .lightbox.active { display: flex; }
-.lightbox-close, .lightbox-prev, .lightbox-next { position: absolute; color: var(--white); cursor: pointer; user-select: none; }
+.lightbox-close, .lightbox-prev, .lightbox-next { position: absolute; border: 0; background: transparent; color: var(--white); cursor: pointer; user-select: none; }
 .lightbox-close { top: 20px; right: 28px; font-family: var(--sans); font-size: 38px; font-weight: 300; line-height: 1; }
 .lightbox-image { max-width: min(86vw, 1180px); max-height: 78vh; border: 1px solid rgba(255, 255, 255, 0.55); }
 .lightbox-info { position: absolute; bottom: 24px; left: 50%; width: min(86vw, 800px); transform: translateX(-50%); color: var(--white); text-align: center; }
@@ -225,7 +226,7 @@ button, select { font-family: inherit; }
     .section-title { font-size: clamp(2.65rem, 12vw, 4.1rem); }
     .section-intro { font-size: 0.98rem; }
     .tabs { display: grid; grid-template-columns: repeat(2, 1fr); }
-    .tab-btn { min-width: 0; border-bottom: 1px solid var(--line-strong); }
+    .tab-btn { min-width: 0; }
     .card-kicker { margin-bottom: 28px; }
     .research-item h4, .teaching-item h4 { font-size: 1.55rem; }
     .filter-group { width: 100%; justify-content: space-between; }

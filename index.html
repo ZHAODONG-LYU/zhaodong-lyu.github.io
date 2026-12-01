@@ -6,7 +6,7 @@
     <title>Zhaodong Lyu | Personal Website</title>
     <meta name="description" content="Personal website of Zhaodong Lyu, focused on FPGA and GPU acceleration for autonomous driving inference and V2X co-optimization.">
     <link rel="preload" href="assets/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/style.css?v=20261112-departure">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261201">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -19,7 +19,7 @@
                 <li><a href="#photography" class="nav-link" data-section="photography">Photography</a></li>
                 <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
             </ul>
-            <div class="hamburger" aria-label="Open navigation" role="button" tabindex="0">
+            <div class="hamburger" aria-label="Open navigation" aria-expanded="false" role="button" tabindex="0">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -45,10 +45,10 @@
             </div>
 
             <div class="tabs">
-                <button class="tab-btn active" data-tab="about">About</button>
-                <button class="tab-btn" data-tab="research">Research</button>
-                <button class="tab-btn" data-tab="publications">Publications</button>
-                <button class="tab-btn" data-tab="experience">Experience</button>
+                <button type="button" class="tab-btn active" data-tab="about">About</button>
+                <button type="button" class="tab-btn" data-tab="research">Research</button>
+                <button type="button" class="tab-btn" data-tab="publications">Publications</button>
+                <button type="button" class="tab-btn" data-tab="experience">Experience</button>
             </div>
 
             <div class="tab-content active" id="about">
@@ -87,27 +87,27 @@
             <div class="tab-content" id="publications">
                 <div class="publications-list">
                     <article class="publication-item">
-                        <h4><a href="https://doi.org/10.1016/j.eng.2026.07.031">A software–hardware co-optimization and evaluation framework for modular end-to-end autonomous driving</a></h4>
+                        <h4><a href="https://doi.org/10.1016/j.eng.2026.07.031" target="_blank" rel="noopener noreferrer">A software–hardware co-optimization and evaluation framework for modular end-to-end autonomous driving</a></h4>
                         <p class="publication-authors">C. Ji, X. Li, <strong>Z. Lv</strong>, H. Sun, P. Liu, H. F. Yang, Z. Pu</p>
                         <p class="publication-venue">Engineering · 2026</p>
                     </article>
                     <article class="publication-item">
-                        <h4><a href="https://doi.org/10.1109/ITC-ASIA71864.2026.11710881">An FPGA-based ML-KEM/ML-DSA accelerator with shared engines and rejection-aware signing scheduling</a></h4>
+                        <h4><a href="https://doi.org/10.1109/ITC-ASIA71864.2026.11710881" target="_blank" rel="noopener noreferrer">An FPGA-based ML-KEM/ML-DSA accelerator with shared engines and rejection-aware signing scheduling</a></h4>
                         <p class="publication-authors">W. Mo, J. Zou, Y. Tang, Z. Hu, Q. Deng, <strong>Z. Lyu</strong>, Y. Shu</p>
                         <p class="publication-venue">IEEE International Test Conference in Asia (ITC-Asia), pp. 1–6 · 2026</p>
                     </article>
                     <article class="publication-item">
-                        <h4><a href="https://doi.org/10.1109/JSSC.2024.3396194">eCIMC: A 603.1-TOPS/W eDRAM-based cryogenic in-memory computing accelerator supporting Boolean/convolutional operations</a></h4>
+                        <h4><a href="https://doi.org/10.1109/JSSC.2024.3396194" target="_blank" rel="noopener noreferrer">eCIMC: A 603.1-TOPS/W eDRAM-based cryogenic in-memory computing accelerator supporting Boolean/convolutional operations</a></h4>
                         <p class="publication-authors">Y. Shu, H. Zhang, Q. Deng, H. Sun, <strong>Z. Lv</strong>, Y. Li, Y. Ha</p>
                         <p class="publication-venue">IEEE Journal of Solid-State Circuits, 59(11), pp. 3827–3839 · 2024</p>
                     </article>
                     <article class="publication-item">
-                        <h4><a href="https://doi.org/10.23919/ICS.2024.3505839">Overview of cryogenic CMOS based computing systems</a></h4>
+                        <h4><a href="https://doi.org/10.23919/ICS.2024.3505839" target="_blank" rel="noopener noreferrer">Overview of cryogenic CMOS based computing systems</a></h4>
                         <p class="publication-authors">Y. Shu, B. Ning, Y. Li, <strong>Z. Lyu</strong>, J. Wang, L. Lan, Y. Zhou, M. Zhang, H. Zhang, et al.</p>
                         <p class="publication-venue">Integrated Circuits and Systems, 1(4), pp. 167–177 · 2024</p>
                     </article>
                     <article class="publication-item">
-                        <h4><a href="https://doi.org/10.1109/ISCAS58744.2024.10557918">EarFDA: A lightweight and energy-efficient fall detection accelerator for ear-worn devices</a></h4>
+                        <h4><a href="https://doi.org/10.1109/ISCAS58744.2024.10557918" target="_blank" rel="noopener noreferrer">EarFDA: A lightweight and energy-efficient fall detection accelerator for ear-worn devices</a></h4>
                         <p class="publication-authors"><strong>Z. Lv</strong>, H. Sun, Y. Shu, Y. Ha</p>
                         <p class="publication-venue">IEEE International Symposium on Circuits and Systems (ISCAS), pp. 1–5 · 2024</p>
                     </article>
@@ -180,9 +180,9 @@
             </div>
 
             <div class="sort-options">
-                <button class="sort-btn active" data-sort="date-desc">Newest</button>
-                <button class="sort-btn" data-sort="date-asc">Oldest</button>
-                <button class="sort-btn" data-sort="theme">By location</button>
+                <button type="button" class="sort-btn active" data-sort="date-desc">Newest</button>
+                <button type="button" class="sort-btn" data-sort="date-asc">Oldest</button>
+                <button type="button" class="sort-btn" data-sort="theme">By location</button>
             </div>
 
             <div class="gallery-grid" id="gallery-grid">
@@ -235,7 +235,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>@2026 Zhaodong Lyu. All Rights Reserved.</p>
+            <p>&copy; 2026 Zhaodong Lyu. All Rights Reserved.</p>
             <div class="social-links">
                 <a href="https://github.com/zhaodong-lyu" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
                 <a href="https://www.linkedin.com/in/zhaodong-lyu/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
@@ -257,17 +257,17 @@
         </div>
     </footer>
 
-    <div id="lightbox" class="lightbox">
-        <span class="lightbox-close">&times;</span>
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+        <button type="button" class="lightbox-close" aria-label="Close viewer">&times;</button>
         <img class="lightbox-image" src="" alt="">
         <div class="lightbox-info">
             <p class="lightbox-title"></p>
             <p class="lightbox-meta"></p>
         </div>
-        <a class="lightbox-prev" onclick="previousImage()">&#10094;</a>
-        <a class="lightbox-next" onclick="nextImage()">&#10095;</a>
+        <button type="button" class="lightbox-prev" aria-label="Previous photo">&#10094;</button>
+        <button type="button" class="lightbox-next" aria-label="Next photo">&#10095;</button>
     </div>
 
-    <script src="assets/js/script.js?v=20261104-harbor"></script>
+    <script src="assets/js/script.js?v=20261201"></script>
 </body>
 </html>
