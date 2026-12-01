@@ -530,20 +530,35 @@ function getSectionIdFromHash() {
     return 'home';
 }
 
+function updateActiveNavLink(sectionId, tabName = null) {
+    document.querySelectorAll('.nav-link').forEach(link => {
+        const linkSection = link.getAttribute('data-section');
+        const linkTab = link.getAttribute('data-tab-target');
+        let isActive = false;
+        if (sectionId === 'academic' && linkSection === 'academic') {
+            const currentTab = tabName || document.querySelector('.tab-btn.active')?.getAttribute('data-tab') || 'about';
+            isActive = linkTab === currentTab;
+        } else {
+            isActive = linkSection === sectionId && !linkTab;
+        }
+        link.classList.toggle('active', isActive);
+    });
+}
+
 function navigateToSection(sectionId, options = {}) {
-    const { updateHash = true, scrollTop = true } = options;
+    const { updateHash = true, scrollTop = true, tabName = null } = options;
     const section = document.getElementById(sectionId);
     if (!section || !section.classList.contains('section')) return false;
 
     closeLightbox();
     setMobileMenuOpen(false);
 
-    document.querySelector('.navbar')?.classList.toggle('home-nav', sectionId === 'home');
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     section.classList.add('active');
-    document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
-    const navLink = document.querySelector(`[data-section="${sectionId}"]`);
-    if (navLink) navLink.classList.add('active');
+    if (sectionId === 'academic' && tabName) {
+        activateAcademicTab(tabName);
+    }
+    updateActiveNavLink(sectionId, tabName);
 
     if (updateHash) {
         const targetHash = `#${sectionId}`;
@@ -578,8 +593,8 @@ if (hamburger) {
 
 document.addEventListener('click', (e) => {
     if (!navMenu?.classList.contains('active')) return;
-    const navbar = document.querySelector('.navbar');
-    if (navbar && !navbar.contains(e.target)) {
+    const header = document.querySelector('.site-header');
+    if (header && !header.contains(e.target)) {
         setMobileMenuOpen(false);
     }
 });
@@ -597,6 +612,9 @@ function activateAcademicTab(tabName) {
     document.querySelectorAll('.tab-content').forEach(content => {
         content.classList.toggle('active', content.id === tabName);
     });
+    if (document.getElementById('academic')?.classList.contains('active')) {
+        updateActiveNavLink('academic', tabName);
+    }
 }
 
 document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -845,7 +863,8 @@ document.addEventListener('DOMContentLoaded', () => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
             const sectionId = link.getAttribute('data-section');
-            navigateToSection(sectionId);
+            const tabTarget = link.getAttribute('data-tab-target');
+            navigateToSection(sectionId, { tabName: tabTarget });
         });
     });
 
@@ -872,35 +891,39 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// ===== 首页右侧画廊精选切换 =====
+// ===== HSBI 风格首页宽屏画廊切换 =====
 const featuredHeroPhotos = [
     {
-        title: 'DSC01022',
-        alt: 'White roofline and blue sky in Singapore',
+        title: 'DSC01043',
+        caption: 'Zhaodong Lyu — PhD student in intelligent transportation & computer engineering · Singapore',
+        alt: 'Architectural canopy and towers in Singapore',
         theme: 'Singapore',
         date: '2024-05-19',
-        image: 'assets/images/photography/webp/DSC01022.webp'
+        image: 'assets/images/photography/webp/DSC01043.webp'
     },
     {
-        title: 'DSC01015',
-        alt: 'Colorful apartment building in Singapore',
+        title: 'DSC01048',
+        caption: 'Timber structure & light · Singapore, 2024',
+        alt: 'Wooden architectural pergola and blue awning in Singapore',
         theme: 'Singapore',
         date: '2024-05-19',
-        image: 'assets/images/photography/webp/DSC01015.webp'
+        image: 'assets/images/photography/webp/DSC01048.webp'
     },
     {
-        title: 'DSC01028',
-        alt: 'Curving road framed by trees in Singapore',
+        title: 'DSC01018',
+        caption: 'After the rain · Singapore, 2024',
+        alt: 'Umbrella silhouette with palms and skyline in Singapore',
         theme: 'Singapore',
         date: '2024-05-19',
-        image: 'assets/images/photography/webp/DSC01028.webp'
+        image: 'assets/images/photography/webp/DSC01018.webp'
     },
     {
-        title: 'DSC01077',
-        alt: 'Tropical canopy against clear sky in Singapore',
+        title: 'DSC01035',
+        caption: 'Courtyard geometry · Singapore, 2024',
+        alt: 'Circular garden courtyard with walking figure in Singapore',
         theme: 'Singapore',
         date: '2024-05-19',
-        image: 'assets/images/photography/webp/DSC01077.webp'
+        image: 'assets/images/photography/webp/DSC01035.webp'
     }
 ];
 
@@ -920,7 +943,7 @@ function initHeroShowcase() {
         const applyUpdate = () => {
             img.src = resolveImageUrl(photo.image);
             img.alt = photo.alt;
-            if (caption) caption.textContent = `${photo.theme} · ${photo.date.slice(0, 4)}`;
+            if (caption) caption.textContent = photo.caption;
             if (count) count.textContent = `${heroIndex + 1} / ${featuredHeroPhotos.length}`;
             img.classList.remove('is-switching');
         };
@@ -930,7 +953,7 @@ function initHeroShowcase() {
             return;
         }
         img.classList.add('is-switching');
-        window.setTimeout(applyUpdate, 120);
+        window.setTimeout(applyUpdate, 110);
     }
 
     function stepHero(delta, event) {
@@ -942,8 +965,7 @@ function initHeroShowcase() {
     prevBtn?.addEventListener('click', (e) => stepHero(-1, e));
     nextBtn?.addEventListener('click', (e) => stepHero(1, e));
 
-    frame.addEventListener('click', (e) => {
-        if (e.target.closest('.hero-switcher')) return;
+    frame.addEventListener('click', () => {
         openLightbox(featuredHeroPhotos, heroIndex);
     });
 
