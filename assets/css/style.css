@@ -206,11 +206,13 @@ button, select { font-family: inherit; }
 .hsbi-stage {
     position: relative;
     flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
     min-height: 260px;
     max-height: calc(100svh - 270px);
-    background: #111111;
+    background: var(--bg);
     overflow: hidden;
-    cursor: pointer;
     /* Exact HSBI stepped architectural notches on upper-left and lower-right */
     clip-path: polygon(
         22px 0%,
@@ -223,13 +225,24 @@ button, select { font-family: inherit; }
         22px 37%
     );
 }
-.hsbi-stage img {
+.hsbi-pane {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    background: #111111;
+    overflow: hidden;
+    cursor: pointer;
+}
+.hsbi-pane img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: opacity 220ms ease;
+    transition: opacity 220ms ease, transform 360ms ease;
 }
-.hsbi-stage img.is-switching { opacity: 0.12; }
+.hsbi-pane:hover img { transform: scale(1.02); }
+.hsbi-pane img.is-switching { opacity: 0.12; }
 
 .hsbi-stage-bar {
     display: flex;
@@ -644,7 +657,8 @@ body.lightbox-open { overflow: hidden; }
     }
     .nav-menu.active { display: flex; }
     .hsbi-stage {
-        min-height: 280px;
+        grid-template-columns: 1fr;
+        min-height: 260px;
         max-height: 56svh;
         clip-path: polygon(
             12px 0%,
@@ -657,6 +671,7 @@ body.lightbox-open { overflow: hidden; }
             12px 37%
         );
     }
+    .hsbi-pane:last-child { display: none; }
     .hsbi-stage-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
     .hsbi-pager { align-self: flex-end; }
     .swiss-row { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; }
@@ -672,6 +687,6 @@ body.lightbox-open { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .gallery-item img, .gallery-overlay, .hsbi-stage img { transition: none; }
-    .gallery-item:hover img { transform: none; }
+    .gallery-item img, .gallery-overlay, .hsbi-pane img { transition: none; }
+    .gallery-item:hover img, .hsbi-pane:hover img { transform: none; }
 }

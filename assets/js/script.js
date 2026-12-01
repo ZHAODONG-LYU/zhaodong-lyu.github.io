@@ -960,8 +960,8 @@ const I18N = {
         'footer.copy': '© 2026 Zhaodong Lyu'
     },
     zh: {
-        'page.title': '吕朝栋 | 个人主页',
-        'brand.name': '吕朝栋',
+        'page.title': '吕钊东 | 个人主页',
+        'brand.name': '吕钊东',
         'brand.affil': '东南大学<br>莫纳什大学',
         'util.cv': '简历',
         'lang.button': 'EN',
@@ -978,12 +978,12 @@ const I18N = {
         'tab.research': '研究',
         'tab.publications': '论文',
         'tab.experience': '经历',
-        'about.name': '吕朝栋',
+        'about.name': '吕钊东',
         'about.p1': '东南大学与莫纳什大学联合培养博士研究生，主要关注智能交通与高效计算系统。',
         'about.p2': '此前于 2021 年获湖南大学通信工程学士学位，于 2024 年获上海科技大学电子工程硕士学位。',
         'about.profile': '基本信息',
         'spec.name': '姓名',
-        'spec.nameVal': '吕朝栋 (Jordon)',
+        'spec.nameVal': '吕钊东 (Jordon)',
         'spec.affil': '院校',
         'spec.affilVal': '东南大学 / 莫纳什大学',
         'spec.loc': '地点',
@@ -1020,7 +1020,7 @@ const I18N = {
         'contact.subtitle': '欢迎通过邮件联系，或在以下学术与代码平台找到我。',
         'contact.email': '邮箱',
         'contact.linkedin': '领英',
-        'footer.copy': '© 2026 吕朝栋'
+        'footer.copy': '© 2026 吕钊东'
     }
 };
 
@@ -1069,105 +1069,151 @@ document.getElementById('lang-toggle')?.addEventListener('click', () => {
     applyLanguage(currentLang === 'en' ? 'zh' : 'en');
 });
 
-// ===== HSBI 风格首页宽屏画廊切换 =====
-const featuredHeroPhotos = [
+// ===== HSBI 风格首页双联画廊切换 =====
+const featuredHeroPairs = [
     {
-        title: 'DSC01021',
         caption: {
-            en: 'Light & Shadow, Singapore · 2024',
-            zh: '光影与建筑，新加坡 · 2024'
+            en: 'Light & Sky, Singapore · 2024',
+            zh: '光影与晴空，新加坡 · 2024'
         },
-        alt: 'Light and shadow on white architecture in Singapore',
-        theme: 'Singapore',
-        date: '2024-05-19',
-        image: 'assets/images/photography/webp/DSC01021.webp'
+        left: {
+            title: 'DSC01021',
+            alt: 'Light and shadow on white architecture in Singapore',
+            theme: 'Singapore',
+            date: '2024-05-19',
+            image: 'assets/images/photography/webp/DSC01021.webp'
+        },
+        right: {
+            title: 'DSC01056',
+            alt: 'Minimalist cable car against clear blue sky in Singapore',
+            theme: 'Singapore',
+            date: '2024-05-19',
+            image: 'assets/images/photography/webp/DSC01056.webp'
+        }
     },
     {
-        title: 'DSC01056',
         caption: {
-            en: 'Cableway, Singapore · 2024',
-            zh: '晴空缆车，新加坡 · 2024'
+            en: 'Greenery & Road, Singapore · 2024',
+            zh: '草木与林荫道，新加坡 · 2024'
         },
-        alt: 'Minimalist cable car against clear blue sky in Singapore',
-        theme: 'Singapore',
-        date: '2024-05-19',
-        image: 'assets/images/photography/webp/DSC01056.webp'
+        left: {
+            title: 'DSC01079',
+            alt: 'White spider lily against deep green foliage in Singapore',
+            theme: 'Singapore',
+            date: '2024-05-19',
+            image: 'assets/images/photography/webp/DSC01079.webp'
+        },
+        right: {
+            title: 'DSC01016',
+            alt: 'Sunlit tree-lined curving road in Singapore',
+            theme: 'Singapore',
+            date: '2024-05-19',
+            image: 'assets/images/photography/webp/DSC01016.webp'
+        }
     },
     {
-        title: 'DSC01079',
         caption: {
-            en: 'Spider Lily, Singapore · 2024',
-            zh: '水鬼蕉，新加坡 · 2024'
+            en: 'Architecture & Structure, Singapore · 2024',
+            zh: '建筑与结构，新加坡 · 2024'
         },
-        alt: 'White spider lily against deep green foliage in Singapore',
-        theme: 'Singapore',
-        date: '2024-05-19',
-        image: 'assets/images/photography/webp/DSC01079.webp'
+        left: {
+            title: 'DSC01043',
+            alt: 'Architectural canopy and curving towers in Singapore',
+            theme: 'Singapore',
+            date: '2024-05-19',
+            image: 'assets/images/photography/webp/DSC01043.webp'
+        },
+        right: {
+            title: 'DSC01048',
+            alt: 'Wooden pergola and blue awning in Singapore',
+            theme: 'Singapore',
+            date: '2024-05-19',
+            image: 'assets/images/photography/webp/DSC01048.webp'
+        }
     },
     {
-        title: 'DSC01134',
         caption: {
             en: 'Sentosa Coast, Singapore · 2024',
             zh: '圣淘沙海岸，新加坡 · 2024'
         },
-        alt: 'Twin palm trees on Sentosa beach in Singapore',
-        theme: 'Singapore',
-        date: '2024-05-19',
-        image: 'assets/images/photography/webp/DSC01134.webp'
+        left: {
+            title: 'DSC01134',
+            alt: 'Twin palm trees on Sentosa beach in Singapore',
+            theme: 'Singapore',
+            date: '2024-05-19',
+            image: 'assets/images/photography/webp/DSC01134.webp'
+        },
+        right: {
+            title: 'DSC01157',
+            alt: 'Pier and horizon at Sentosa coast in Singapore',
+            theme: 'Singapore',
+            date: '2024-05-19',
+            image: 'assets/images/photography/webp/DSC01157.webp'
+        }
     }
 ];
 
 function initHeroShowcase() {
-    const frame = document.getElementById('hero-frame');
-    const img = document.getElementById('hero-photo');
+    const paneLeft = document.getElementById('hero-pane-left');
+    const paneRight = document.getElementById('hero-pane-right');
+    const imgLeft = document.getElementById('hero-photo-left');
+    const imgRight = document.getElementById('hero-photo-right');
     const caption = document.getElementById('hero-photo-caption');
     const count = document.getElementById('hero-count');
     const prevBtn = document.getElementById('hero-prev');
     const nextBtn = document.getElementById('hero-next');
-    if (!frame || !img || featuredHeroPhotos.length === 0) return;
+    if (!imgLeft || !imgRight || featuredHeroPairs.length === 0) return;
 
-    let heroIndex = 0;
+    const allFeaturedPhotos = featuredHeroPairs.flatMap(pair => [pair.left, pair.right]);
+    let pairIndex = 0;
 
     function updateCaptionOnly() {
-        const photo = featuredHeroPhotos[heroIndex];
-        if (caption && photo) {
-            caption.textContent = photo.caption[currentLang] || photo.caption.en;
+        const pair = featuredHeroPairs[pairIndex];
+        if (caption && pair) {
+            caption.textContent = pair.caption[currentLang] || pair.caption.en;
         }
     }
     refreshHeroCaption = updateCaptionOnly;
 
-    function renderHeroPhoto(animate = true) {
-        const photo = featuredHeroPhotos[heroIndex];
+    function renderHeroPair(animate = true) {
+        const pair = featuredHeroPairs[pairIndex];
         const applyUpdate = () => {
-            img.src = resolveImageUrl(photo.image);
-            img.alt = photo.alt;
+            imgLeft.src = resolveImageUrl(pair.left.image);
+            imgLeft.alt = pair.left.alt;
+            imgRight.src = resolveImageUrl(pair.right.image);
+            imgRight.alt = pair.right.alt;
             updateCaptionOnly();
-            if (count) count.textContent = `${heroIndex + 1} / ${featuredHeroPhotos.length}`;
-            img.classList.remove('is-switching');
+            if (count) count.textContent = `${pairIndex + 1} / ${featuredHeroPairs.length}`;
+            imgLeft.classList.remove('is-switching');
+            imgRight.classList.remove('is-switching');
         };
 
         if (!animate) {
             applyUpdate();
             return;
         }
-        img.classList.add('is-switching');
+        imgLeft.classList.add('is-switching');
+        imgRight.classList.add('is-switching');
         window.setTimeout(applyUpdate, 110);
     }
 
     function stepHero(delta, event) {
         if (event) event.stopPropagation();
-        heroIndex = (heroIndex + delta + featuredHeroPhotos.length) % featuredHeroPhotos.length;
-        renderHeroPhoto(true);
+        pairIndex = (pairIndex + delta + featuredHeroPairs.length) % featuredHeroPairs.length;
+        renderHeroPair(true);
     }
 
     prevBtn?.addEventListener('click', (e) => stepHero(-1, e));
     nextBtn?.addEventListener('click', (e) => stepHero(1, e));
 
-    frame.addEventListener('click', () => {
-        openLightbox(featuredHeroPhotos, heroIndex);
+    paneLeft?.addEventListener('click', () => {
+        openLightbox(allFeaturedPhotos, pairIndex * 2);
+    });
+    paneRight?.addEventListener('click', () => {
+        openLightbox(allFeaturedPhotos, pairIndex * 2 + 1);
     });
 
-    renderHeroPhoto(false);
+    renderHeroPair(false);
 }
 
 initHeroShowcase();

@@ -7,7 +7,8 @@
     <meta name="description" content="Personal website of Zhaodong Lyu, PhD student in intelligent transportation and computer engineering at Southeast University and Monash University.">
     <link rel="preload" href="assets/fonts/InstrumentSans-Latin-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/images/photography/webp/DSC01021.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="assets/css/style.css?v=20261201-hsbi-v2">
+    <link rel="preload" href="assets/images/photography/webp/DSC01056.webp" as="image" type="image/webp">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261201-hsbi-v3">
 </head>
 <body>
     <header class="site-header">
@@ -54,18 +55,23 @@
 
     <section id="home" class="section home-section active">
         <div class="container home-shell">
-            <figure class="hsbi-stage" id="hero-frame">
-                <img id="hero-photo" src="assets/images/photography/webp/DSC01021.webp" alt="Light and shadow on white architecture in Singapore" decoding="async">
-            </figure>
+            <div class="hsbi-stage" id="hero-frame">
+                <button type="button" class="hsbi-pane" id="hero-pane-left" aria-label="View left featured photo">
+                    <img id="hero-photo-left" src="assets/images/photography/webp/DSC01021.webp" alt="Light and shadow on white architecture in Singapore" decoding="async">
+                </button>
+                <button type="button" class="hsbi-pane" id="hero-pane-right" aria-label="View right featured photo">
+                    <img id="hero-photo-right" src="assets/images/photography/webp/DSC01056.webp" alt="Minimalist cable car against clear blue sky in Singapore" decoding="async">
+                </button>
+            </div>
 
             <div class="hsbi-stage-bar">
-                <p class="hsbi-caption" id="hero-photo-caption">Light &amp; Shadow, Singapore &middot; 2024</p>
-                <div class="hsbi-pager" role="group" aria-label="Switch featured photo">
-                    <button type="button" class="hsbi-arrow" id="hero-prev" aria-label="Previous photo">
+                <p class="hsbi-caption" id="hero-photo-caption">Light &amp; Sky, Singapore &middot; 2024</p>
+                <div class="hsbi-pager" role="group" aria-label="Switch featured photos">
+                    <button type="button" class="hsbi-arrow" id="hero-prev" aria-label="Previous pair">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7"/></svg>
                     </button>
                     <span class="hsbi-count" id="hero-count">1 / 4</span>
-                    <button type="button" class="hsbi-arrow" id="hero-next" aria-label="Next photo">
+                    <button type="button" class="hsbi-arrow" id="hero-next" aria-label="Next pair">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg>
                     </button>
                 </div>
@@ -359,6 +365,6 @@
         </button>
     </div>
 
-    <script src="assets/js/script.js?v=20261201-hsbi-v2"></script>
+    <script src="assets/js/script.js?v=20261201-hsbi-v3"></script>
 </body>
 </html>
