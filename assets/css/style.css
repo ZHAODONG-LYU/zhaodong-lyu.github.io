@@ -24,14 +24,11 @@
     --bg: #ffffff;
     --surface: #f5f5f7;
     --surface-hover: #ededf0;
-    --surface-dark: #000000;
-    --surface-dark-alt: #111214;
     --ink: #1d1d1f;
     --ink-muted: #6e6e73;
     --ink-light: #f5f5f7;
     --ink-light-muted: #a1a1a6;
     --line: rgba(0, 0, 0, 0.08);
-    --line-dark: rgba(255, 255, 255, 0.14);
     --blue: #0071e3;
     --blue-hover: #0077ed;
     --blue-link: #0066cc;
@@ -48,6 +45,9 @@
 
 html { scroll-behavior: smooth; }
 body {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font);
@@ -124,7 +124,7 @@ button, select { font-family: inherit; }
 }
 .hamburger span { width: 18px; height: 1.5px; border-radius: 2px; background: var(--ink); }
 
-/* Reusable Apple Buttons & Links */
+/* Reusable Apple Buttons */
 .pill-btn {
     display: inline-flex;
     align-items: center;
@@ -148,22 +148,11 @@ button, select { font-family: inherit; }
 }
 .pill-glass:hover { background: var(--white); border-color: var(--white); color: var(--ink); }
 
-.apple-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    color: var(--blue-link);
-    font-size: 1rem;
-    font-weight: 400;
-    text-decoration: none;
-}
-.apple-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.apple-link-light { color: var(--blue-link-dark); }
-
 /* Shared Sections */
-.section { display: none; min-height: calc(100vh - var(--nav-h)); padding: 84px 0 112px; }
+.section { display: none; flex: 1 0 auto; padding: 84px 0 112px; }
 .section.active { display: block; }
 .home-section { padding: 0; }
+.home-section.active { display: flex; flex-direction: column; }
 
 .section-heading {
     max-width: 780px;
@@ -193,10 +182,10 @@ button, select { font-family: inherit; }
 }
 .section-actions { margin-top: 24px; display: flex; justify-content: center; gap: 12px; }
 
-/* Home Hero */
+/* Single-Screen Home Hero */
 .hero-content {
-    min-height: min(86svh, 760px);
-    padding: 80px 24px;
+    flex: 1;
+    padding: 48px 24px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -231,7 +220,7 @@ button, select { font-family: inherit; }
     letter-spacing: 0.01em;
 }
 .hero-title {
-    max-width: 920px;
+    max-width: 900px;
     margin: 22px 0 18px;
     font-size: clamp(2.4rem, 6.2vw, 4.75rem);
     font-weight: 600;
@@ -275,130 +264,6 @@ button, select { font-family: inherit; }
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
 }
-
-/* Apple.com 2-Column Promo Tile Grid */
-.promo-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    padding: 12px;
-    background: var(--white);
-}
-.promo-tile {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    text-align: center;
-    min-height: 440px;
-    padding: 54px 36px 44px;
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-}
-.promo-tile-compact { min-height: 310px; justify-content: center; }
-.promo-tile-wide { grid-column: 1 / -1; min-height: 480px; }
-.promo-tile-light { background: var(--surface); color: var(--ink); }
-.promo-tile-dark {
-    background: radial-gradient(circle at 50% 0%, #1d2738 0%, #07080a 62%, #000000 100%);
-    color: var(--ink-light);
-}
-.promo-tile-photo {
-    background: linear-gradient(180deg, #101114 0%, #17191e 100%);
-    color: var(--ink-light);
-}
-.promo-copy { max-width: 540px; }
-.promo-eyebrow {
-    margin-bottom: 8px;
-    color: var(--ink-muted);
-    font-size: 0.76rem;
-    font-weight: 600;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-}
-.promo-tile-dark .promo-eyebrow,
-.promo-tile-photo .promo-eyebrow { color: var(--ink-light-muted); }
-.promo-title {
-    font-size: clamp(1.9rem, 3.2vw, 2.75rem);
-    font-weight: 600;
-    letter-spacing: -0.028em;
-    line-height: 1.08;
-}
-.promo-desc {
-    margin-top: 12px;
-    color: var(--ink-muted);
-    font-size: 1.04rem;
-    line-height: 1.45;
-}
-.promo-tile-dark .promo-desc,
-.promo-tile-photo .promo-desc { color: var(--ink-light-muted); }
-.promo-actions {
-    margin-top: 18px;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 22px;
-}
-
-.promo-chips {
-    margin-top: 34px;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-.promo-chips span {
-    padding: 8px 16px;
-    border: 1px solid var(--line-dark);
-    border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, 0.06);
-    color: rgba(245, 245, 247, 0.9);
-    font-size: 0.85rem;
-    font-weight: 500;
-}
-
-.promo-venue-list {
-    width: min(100%, 380px);
-    margin-top: 34px;
-    list-style: none;
-    text-align: left;
-    background: var(--white);
-    border-radius: var(--radius-md);
-    padding: 6px 20px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-}
-.promo-venue-list li {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 0.92rem;
-}
-.promo-venue-list li:last-child { border-bottom: 0; }
-.promo-venue-list strong { font-weight: 600; color: var(--ink); }
-.promo-venue-list span { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-
-.promo-photo-strip {
-    width: min(100%, 960px);
-    margin-top: 34px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-}
-.promo-photo-frame {
-    display: block;
-    aspect-ratio: 4 / 3;
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    background: #1f2126;
-}
-.promo-photo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 320ms ease;
-}
-.promo-photo-frame:hover img { transform: scale(1.04); }
 
 /* Academic Segmented Control & Bento Cards */
 .tabs-wrap { display: flex; justify-content: center; margin-bottom: 44px; }
@@ -674,7 +539,7 @@ button, select { font-family: inherit; }
 
 /* Apple Light Global Footer */
 .footer {
-    padding: 24px 0;
+    padding: 14px 0;
     border-top: 1px solid var(--line);
     background: var(--surface);
     color: var(--ink-muted);
@@ -702,7 +567,7 @@ button, select { font-family: inherit; }
 }
 .social-links a svg { width: 14px; height: 14px; display: block; }
 .social-links a:hover { background: var(--blue); border-color: var(--blue); color: var(--white); transform: translateY(-1px); }
-.footer-character { display: block; width: 44px; height: auto; margin-left: 4px; overflow: visible; }
+.footer-character { display: block; width: 38px; height: auto; margin-left: 4px; overflow: visible; }
 @media (prefers-reduced-motion: no-preference) {
     /* Shear along each ear's base so both ends stay attached to the hair. */
     .character-ear { transform-box: view-box; transform-origin: 0 0; animation: ear-twitch 4.8s ease-in-out infinite; }
@@ -767,8 +632,6 @@ body.lightbox-open { overflow: hidden; }
 
 /* Responsive */
 @media (max-width: 960px) {
-    .promo-grid { grid-template-columns: 1fr; }
-    .promo-tile-wide { grid-column: auto; }
     .about-grid, .research-grid, .experience-grid, .contact-grid { grid-template-columns: 1fr; }
     .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -796,9 +659,7 @@ body.lightbox-open { overflow: hidden; }
     .nav-link.active::after { display: none; }
     .section { padding: 56px 0 76px; }
     .home-section { padding: 0; }
-    .hero-content { min-height: calc(100svh - var(--nav-h)); padding: 56px 20px; }
-    .promo-tile { min-height: 340px; padding: 40px 24px 34px; border-radius: 22px; }
-    .promo-photo-strip { grid-template-columns: 1fr; }
+    .hero-content { padding: 40px 20px; }
     .bento-card { padding: 26px; border-radius: 22px; }
     .publication-card { padding: 20px 22px; }
     .gallery-toolbar { padding: 14px; }
@@ -815,6 +676,6 @@ body.lightbox-open { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .gallery-item img, .gallery-overlay, .promo-photo-frame img { transition: none; }
-    .gallery-item:hover img, .promo-photo-frame:hover img { transform: none; }
+    .gallery-item img, .gallery-overlay { transition: none; }
+    .gallery-item:hover img { transform: none; }
 }
