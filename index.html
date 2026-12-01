@@ -7,7 +7,7 @@
     <meta name="description" content="Personal website of Zhaodong Lyu, focused on FPGA and GPU acceleration for autonomous driving inference and V2X co-optimization.">
     <link rel="preload" href="assets/fonts/InstrumentSans-Latin-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/images/background.webp" as="image" type="image/webp">
-    <link rel="stylesheet" href="assets/css/style.css?v=20261201-instrument">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261201-apple">
 </head>
 <body>
     <nav class="navbar">
@@ -19,48 +19,138 @@
                 <li><a href="#photography" class="nav-link" data-section="photography">Photography</a></li>
                 <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
             </ul>
-            <div class="hamburger" aria-label="Open navigation" aria-expanded="false" role="button" tabindex="0">
+            <button type="button" class="hamburger" aria-label="Open navigation" aria-expanded="false">
                 <span></span>
                 <span></span>
-                <span></span>
-            </div>
+            </button>
         </div>
     </nav>
 
     <section id="home" class="section home-section active">
         <div class="hero-content">
+            <p class="hero-eyebrow">Southeast University &middot; Monash University</p>
             <h1 class="hero-title">Edge Computing for<br>Real World Intelligence.</h1>
+            <p class="hero-subtitle">FPGA and GPU acceleration for autonomous driving inference and V2X co-optimization.</p>
             <div class="hero-links">
-                <a href="#academic">Academic profile</a>
-                <a href="#photography">Photography</a>
+                <a href="#academic" class="pill-btn pill-primary">Academic Profile</a>
+                <a href="#photography" class="pill-btn pill-glass">Explore Photography</a>
             </div>
+        </div>
+
+        <div class="promo-grid">
+            <article class="promo-tile promo-tile-dark">
+                <div class="promo-copy">
+                    <p class="promo-eyebrow">Research</p>
+                    <h2 class="promo-title">Silicon &amp; Acceleration.</h2>
+                    <p class="promo-desc">Dataflow FPGA inference accelerators and TSMC 28HPC+ digital eFPGA tapeout.</p>
+                    <div class="promo-actions">
+                        <a href="#academic" class="apple-link apple-link-light" data-tab-target="research">Learn more <span aria-hidden="true">&rsaquo;</span></a>
+                    </div>
+                </div>
+                <div class="promo-chips" aria-label="Research topics">
+                    <span>FPGA Dataflow</span>
+                    <span>GPU Inference</span>
+                    <span>TSMC 28HPC+</span>
+                    <span>V2X Co-Design</span>
+                </div>
+            </article>
+
+            <article class="promo-tile promo-tile-light">
+                <div class="promo-copy">
+                    <p class="promo-eyebrow">Publications</p>
+                    <h2 class="promo-title">Selected Papers.</h2>
+                    <p class="promo-desc">5 peer-reviewed works across Engineering, IEEE JSSC, ITC-Asia, ICS, and ISCAS.</p>
+                    <div class="promo-actions">
+                        <a href="#academic" class="apple-link" data-tab-target="publications">View publications <span aria-hidden="true">&rsaquo;</span></a>
+                        <a href="assets/cv.pdf" class="apple-link" download>Download CV <span aria-hidden="true">&rsaquo;</span></a>
+                    </div>
+                </div>
+                <ul class="promo-venue-list">
+                    <li><strong>Engineering</strong><span>2026</span></li>
+                    <li><strong>IEEE ITC-Asia</strong><span>2026</span></li>
+                    <li><strong>IEEE JSSC</strong><span>2024</span></li>
+                </ul>
+            </article>
+
+            <article class="promo-tile promo-tile-wide promo-tile-photo">
+                <div class="promo-copy">
+                    <p class="promo-eyebrow">Photography</p>
+                    <h2 class="promo-title">Light, geometry, and stillness.</h2>
+                    <p class="promo-desc">A visual archive of cities, architecture, and coastlines captured on location.</p>
+                    <div class="promo-actions">
+                        <a href="#photography" class="apple-link apple-link-light">Open gallery <span aria-hidden="true">&rsaquo;</span></a>
+                    </div>
+                </div>
+                <div class="promo-photo-strip">
+                    <a href="#photography" class="promo-photo-frame" aria-label="View architecture photography">
+                        <img src="assets/images/photography/thumbs/DSC01015.webp" alt="Singapore architecture" loading="lazy" decoding="async">
+                    </a>
+                    <a href="#photography" class="promo-photo-frame" aria-label="View street photography">
+                        <img src="assets/images/photography/thumbs/DSC01028.webp" alt="Curving road in Singapore" loading="lazy" decoding="async">
+                    </a>
+                    <a href="#photography" class="promo-photo-frame" aria-label="View coastline photography">
+                        <img src="assets/images/photography/thumbs/DSC01157.webp" alt="Singapore coastline" loading="lazy" decoding="async">
+                    </a>
+                </div>
+            </article>
+
+            <article class="promo-tile promo-tile-light promo-tile-compact">
+                <div class="promo-copy">
+                    <p class="promo-eyebrow">Background</p>
+                    <h2 class="promo-title">Across Four Campuses.</h2>
+                    <p class="promo-desc">Hunan University (B.S.) &rarr; ShanghaiTech (M.S.) &rarr; Southeast University &amp; Monash University.</p>
+                    <div class="promo-actions">
+                        <a href="#academic" class="apple-link" data-tab-target="about">About me <span aria-hidden="true">&rsaquo;</span></a>
+                        <a href="#academic" class="apple-link" data-tab-target="experience">Experience <span aria-hidden="true">&rsaquo;</span></a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="promo-tile promo-tile-light promo-tile-compact">
+                <div class="promo-copy">
+                    <p class="promo-eyebrow">Connect</p>
+                    <h2 class="promo-title">Nanjing &amp; Melbourne.</h2>
+                    <p class="promo-desc">Open to research collaborations in autonomous driving acceleration and hardware-software co-design.</p>
+                    <div class="promo-actions">
+                        <a href="#contact" class="apple-link">Get in touch <span aria-hidden="true">&rsaquo;</span></a>
+                        <a href="mailto:zhaodong.lyu@seu.edu.cn" class="apple-link">Email directly <span aria-hidden="true">&rsaquo;</span></a>
+                    </div>
+                </div>
+            </article>
         </div>
     </section>
 
     <section id="academic" class="section academic-section">
         <div class="container">
             <div class="section-heading">
-                <h2 class="section-title">Academic</h2>
-                <a class="cv-link" href="assets/cv.pdf" download>Download CV ↓</a>
+                <p class="section-eyebrow">Academic</p>
+                <h2 class="section-title">Research, Publications &amp; Experience.</h2>
+                <p class="section-subtitle">Hardware-software co-optimization for real-world edge intelligence.</p>
+                <div class="section-actions">
+                    <a class="pill-btn pill-primary" href="assets/cv.pdf" download>Download CV</a>
+                </div>
             </div>
 
-            <div class="tabs">
-                <button type="button" class="tab-btn active" data-tab="about">About</button>
-                <button type="button" class="tab-btn" data-tab="research">Research</button>
-                <button type="button" class="tab-btn" data-tab="publications">Publications</button>
-                <button type="button" class="tab-btn" data-tab="experience">Experience</button>
+            <div class="tabs-wrap">
+                <div class="tabs" role="tablist" aria-label="Academic sections">
+                    <button type="button" class="tab-btn active" data-tab="about" role="tab" aria-selected="true">About</button>
+                    <button type="button" class="tab-btn" data-tab="research" role="tab" aria-selected="false">Research</button>
+                    <button type="button" class="tab-btn" data-tab="publications" role="tab" aria-selected="false">Publications</button>
+                    <button type="button" class="tab-btn" data-tab="experience" role="tab" aria-selected="false">Experience</button>
+                </div>
             </div>
 
             <div class="tab-content active" id="about">
                 <div class="about-grid">
-                    <div class="about-panel">
+                    <div class="bento-card about-bio">
+                        <p class="card-kicker">Biography</p>
                         <h3>Zhaodong Lyu</h3>
                         <p>I work on FPGA and GPU acceleration for autonomous driving at Southeast University and Monash University.</p>
                         <p>I received my B.S. in Communication Engineering from Hunan University in 2021 and my M.S. in Electrical Engineering from ShanghaiTech University in 2024.</p>
                     </div>
-                    <aside class="about-panel about-side">
-                        <h3>Snapshot</h3>
-                        <ul class="contact-list">
+                    <aside class="bento-card about-specs">
+                        <p class="card-kicker">Snapshot</p>
+                        <ul class="spec-list">
                             <li><strong>Name</strong><span>Zhaodong Lyu (Jordon)</span></li>
                             <li><strong>Affiliation</strong><span>Southeast University / Monash University</span></li>
                             <li><strong>Location</strong><span>Nanjing, China / Melbourne, Australia</span></li>
@@ -72,61 +162,88 @@
             </div>
 
             <div class="tab-content" id="research">
-                <ol class="research-list">
-                    <li class="research-item">
+                <div class="research-grid">
+                    <article class="bento-card research-card research-card-dark">
+                        <p class="card-kicker">01 &middot; Inference Acceleration</p>
                         <h4>FPGA Acceleration for Efficient Inference</h4>
                         <p>Designing dataflow-friendly accelerators and deployment strategies that improve throughput, latency, and energy efficiency for edge intelligence.</p>
-                    </li>
-                    <li class="research-item">
+                        <div class="tag-row">
+                            <span>Dataflow Architecture</span>
+                            <span>Autonomous Driving</span>
+                            <span>Edge Latency</span>
+                        </div>
+                    </article>
+                    <article class="bento-card research-card">
+                        <p class="card-kicker">02 &middot; Silicon Implementation</p>
                         <h4>Embedded FPGA and Digital Tapeout</h4>
                         <p>Contributing to a pure-digital embedded FPGA tapeout in TSMC 28HPC+, supported by an RTL generator workflow based on Fabulous eFPGA.</p>
-                    </li>
-                </ol>
+                        <div class="tag-row">
+                            <span>TSMC 28HPC+</span>
+                            <span>Fabulous eFPGA</span>
+                            <span>RTL Generator</span>
+                        </div>
+                    </article>
+                </div>
             </div>
 
             <div class="tab-content" id="publications">
                 <div class="publications-list">
-                    <article class="publication-item">
-                        <h4><a href="https://doi.org/10.1016/j.eng.2026.07.031" target="_blank" rel="noopener noreferrer">A software–hardware co-optimization and evaluation framework for modular end-to-end autonomous driving</a></h4>
+                    <article class="publication-card">
+                        <div class="pub-meta-row">
+                            <span class="year-badge year-badge-accent">2026</span>
+                            <span class="pub-venue">Engineering</span>
+                        </div>
+                        <h4><a href="https://doi.org/10.1016/j.eng.2026.07.031" target="_blank" rel="noopener noreferrer">A software–hardware co-optimization and evaluation framework for modular end-to-end autonomous driving <span class="ext-arrow" aria-hidden="true">&#8599;</span></a></h4>
                         <p class="publication-authors">C. Ji, X. Li, <strong>Z. Lv</strong>, H. Sun, P. Liu, H. F. Yang, Z. Pu</p>
-                        <p class="publication-venue">Engineering · 2026</p>
                     </article>
-                    <article class="publication-item">
-                        <h4><a href="https://doi.org/10.1109/ITC-ASIA71864.2026.11710881" target="_blank" rel="noopener noreferrer">An FPGA-based ML-KEM/ML-DSA accelerator with shared engines and rejection-aware signing scheduling</a></h4>
+                    <article class="publication-card">
+                        <div class="pub-meta-row">
+                            <span class="year-badge year-badge-accent">2026</span>
+                            <span class="pub-venue">IEEE International Test Conference in Asia (ITC-Asia), pp. 1–6</span>
+                        </div>
+                        <h4><a href="https://doi.org/10.1109/ITC-ASIA71864.2026.11710881" target="_blank" rel="noopener noreferrer">An FPGA-based ML-KEM/ML-DSA accelerator with shared engines and rejection-aware signing scheduling <span class="ext-arrow" aria-hidden="true">&#8599;</span></a></h4>
                         <p class="publication-authors">W. Mo, J. Zou, Y. Tang, Z. Hu, Q. Deng, <strong>Z. Lyu</strong>, Y. Shu</p>
-                        <p class="publication-venue">IEEE International Test Conference in Asia (ITC-Asia), pp. 1–6 · 2026</p>
                     </article>
-                    <article class="publication-item">
-                        <h4><a href="https://doi.org/10.1109/JSSC.2024.3396194" target="_blank" rel="noopener noreferrer">eCIMC: A 603.1-TOPS/W eDRAM-based cryogenic in-memory computing accelerator supporting Boolean/convolutional operations</a></h4>
+                    <article class="publication-card">
+                        <div class="pub-meta-row">
+                            <span class="year-badge">2024</span>
+                            <span class="pub-venue">IEEE Journal of Solid-State Circuits, 59(11), pp. 3827–3839</span>
+                        </div>
+                        <h4><a href="https://doi.org/10.1109/JSSC.2024.3396194" target="_blank" rel="noopener noreferrer">eCIMC: A 603.1-TOPS/W eDRAM-based cryogenic in-memory computing accelerator supporting Boolean/convolutional operations <span class="ext-arrow" aria-hidden="true">&#8599;</span></a></h4>
                         <p class="publication-authors">Y. Shu, H. Zhang, Q. Deng, H. Sun, <strong>Z. Lv</strong>, Y. Li, Y. Ha</p>
-                        <p class="publication-venue">IEEE Journal of Solid-State Circuits, 59(11), pp. 3827–3839 · 2024</p>
                     </article>
-                    <article class="publication-item">
-                        <h4><a href="https://doi.org/10.23919/ICS.2024.3505839" target="_blank" rel="noopener noreferrer">Overview of cryogenic CMOS based computing systems</a></h4>
+                    <article class="publication-card">
+                        <div class="pub-meta-row">
+                            <span class="year-badge">2024</span>
+                            <span class="pub-venue">Integrated Circuits and Systems, 1(4), pp. 167–177</span>
+                        </div>
+                        <h4><a href="https://doi.org/10.23919/ICS.2024.3505839" target="_blank" rel="noopener noreferrer">Overview of cryogenic CMOS based computing systems <span class="ext-arrow" aria-hidden="true">&#8599;</span></a></h4>
                         <p class="publication-authors">Y. Shu, B. Ning, Y. Li, <strong>Z. Lyu</strong>, J. Wang, L. Lan, Y. Zhou, M. Zhang, H. Zhang, et al.</p>
-                        <p class="publication-venue">Integrated Circuits and Systems, 1(4), pp. 167–177 · 2024</p>
                     </article>
-                    <article class="publication-item">
-                        <h4><a href="https://doi.org/10.1109/ISCAS58744.2024.10557918" target="_blank" rel="noopener noreferrer">EarFDA: A lightweight and energy-efficient fall detection accelerator for ear-worn devices</a></h4>
+                    <article class="publication-card">
+                        <div class="pub-meta-row">
+                            <span class="year-badge">2024</span>
+                            <span class="pub-venue">IEEE International Symposium on Circuits and Systems (ISCAS), pp. 1–5</span>
+                        </div>
+                        <h4><a href="https://doi.org/10.1109/ISCAS58744.2024.10557918" target="_blank" rel="noopener noreferrer">EarFDA: A lightweight and energy-efficient fall detection accelerator for ear-worn devices <span class="ext-arrow" aria-hidden="true">&#8599;</span></a></h4>
                         <p class="publication-authors"><strong>Z. Lv</strong>, H. Sun, Y. Shu, Y. Ha</p>
-                        <p class="publication-venue">IEEE International Symposium on Circuits and Systems (ISCAS), pp. 1–5 · 2024</p>
                     </article>
                 </div>
             </div>
 
             <div class="tab-content" id="experience">
-                <div class="teaching-list">
-                    <article class="teaching-item">
-                        <p class="card-kicker">2025</p>
-                        <h4>Research Assistant, Southeast University</h4>
-                        <p><strong>Term:</strong> Spring 2025 to Fall 2025</p>
-                        <p><strong>Focus:</strong> End-to-end self-driving algorithm acceleration.</p>
+                <div class="experience-grid">
+                    <article class="bento-card experience-card">
+                        <p class="card-kicker">Spring 2025 – Fall 2025</p>
+                        <h4>Research Assistant</h4>
+                        <p class="exp-org">Southeast University</p>
+                        <p class="exp-focus">End-to-end self-driving algorithm acceleration.</p>
                     </article>
-                    <article class="teaching-item">
-                        <p class="card-kicker">2024 to 2025</p>
-                        <h4>Research Assistant, ShanghaiTech University</h4>
-                        <p><strong>Term:</strong> Fall 2024 to Spring 2025</p>
-                        <p><strong>Focus:</strong> Flaw detection on CPU-GPU platforms and digital eFPGA tapeout in TSMC 28HPC+.</p>
+                    <article class="bento-card experience-card">
+                        <p class="card-kicker">Fall 2024 – Spring 2025</p>
+                        <h4>Research Assistant</h4>
+                        <p class="exp-org">ShanghaiTech University</p>
+                        <p class="exp-focus">Flaw detection on CPU-GPU platforms and digital eFPGA tapeout in TSMC 28HPC+.</p>
                     </article>
                 </div>
             </div>
@@ -136,114 +253,125 @@
     <section id="photography" class="section photography-section">
         <div class="container">
             <div class="section-heading">
-                <h2 class="section-title">Photography</h2>
+                <p class="section-eyebrow">Photography</p>
+                <h2 class="section-title">Shot on location.</h2>
+                <p class="section-subtitle">Moments of light, urban geometry, and atmosphere.</p>
             </div>
 
-            <div class="filters">
-                <div class="filter-group">
-                    <label for="theme-filter">Location</label>
-                    <select id="theme-filter">
-                        <option value="">All locations</option>
-                        <option value="Unknown">Unknown</option>
-                        <option value="Tongling, Anhui">Tongling, Anhui</option>
-                        <option value="Hangzhou, Zhejiang">Hangzhou, Zhejiang</option>
-                        <option value="Shengsi, Zhejiang">Shengsi, Zhejiang</option>
-                        <option value="Changsha, Hunan">Changsha, Hunan</option>
-                        <option value="Hengyang, Hunan">Hengyang, Hunan</option>
-                        <option value="Dishui Lake, Shanghai">Dishui Lake, Shanghai</option>
-                        <option value="Huaxia Park, Shanghai">Huaxia Park, Shanghai</option>
-                        <option value="Gongqing Forest Park, Shanghai">Gongqing Forest Park, Shanghai</option>
-                        <option value="Shanghai Museum">Shanghai Museum</option>
-                        <option value="Sanya, Hainan">Sanya, Hainan</option>
-                        <option value="Nanjing, Jiangsu">Nanjing, Jiangsu</option>
-                        <option value="Singapore">Singapore</option>
-                        <option value="Guilin, Guangxi">Guilin, Guangxi</option>
-                        <option value="Nanjing Forestry University, Jiangsu">Nanjing Forestry University, Jiangsu</option>
-                        <option value="Moller Villa, Shanghai">Moller Villa, Shanghai</option>
-                        <option value="Bozhou, Anhui">Bozhou, Anhui</option>
-                    </select>
+            <div class="gallery-toolbar">
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="theme-filter">Location</label>
+                        <select id="theme-filter">
+                            <option value="">All locations</option>
+                            <option value="Unknown">Unknown</option>
+                            <option value="Tongling, Anhui">Tongling, Anhui</option>
+                            <option value="Hangzhou, Zhejiang">Hangzhou, Zhejiang</option>
+                            <option value="Shengsi, Zhejiang">Shengsi, Zhejiang</option>
+                            <option value="Changsha, Hunan">Changsha, Hunan</option>
+                            <option value="Hengyang, Hunan">Hengyang, Hunan</option>
+                            <option value="Dishui Lake, Shanghai">Dishui Lake, Shanghai</option>
+                            <option value="Huaxia Park, Shanghai">Huaxia Park, Shanghai</option>
+                            <option value="Gongqing Forest Park, Shanghai">Gongqing Forest Park, Shanghai</option>
+                            <option value="Shanghai Museum">Shanghai Museum</option>
+                            <option value="Sanya, Hainan">Sanya, Hainan</option>
+                            <option value="Nanjing, Jiangsu">Nanjing, Jiangsu</option>
+                            <option value="Singapore">Singapore</option>
+                            <option value="Guilin, Guangxi">Guilin, Guangxi</option>
+                            <option value="Nanjing Forestry University, Jiangsu">Nanjing Forestry University, Jiangsu</option>
+                            <option value="Moller Villa, Shanghai">Moller Villa, Shanghai</option>
+                            <option value="Bozhou, Anhui">Bozhou, Anhui</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="year-filter">Year</label>
+                        <select id="year-filter">
+                            <option value="">All years</option>
+                            <option value="2026">2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="filter-group">
-                    <label for="year-filter">Year</label>
-                    <select id="year-filter">
-                        <option value="">All Years</option>
-                        <option value="2026">2026</option>
-                        <option value="2025">2025</option>
-                        <option value="2024">2024</option>
-                        <option value="2023">2023</option>
-                        <option value="2022">2022</option>
-                        <option value="2021">2021</option>
-                        <option value="2020">2020</option>
-                        <option value="2019">2019</option>
-                    </select>
+
+                <div class="toolbar-right">
+                    <span class="photo-count" id="photo-count">50 photos</span>
+                    <div class="sort-options" role="group" aria-label="Sort photography">
+                        <button type="button" class="sort-btn active" data-sort="date-desc">Newest</button>
+                        <button type="button" class="sort-btn" data-sort="date-asc">Oldest</button>
+                        <button type="button" class="sort-btn" data-sort="theme">Location</button>
+                    </div>
                 </div>
             </div>
 
-            <div class="sort-options">
-                <button type="button" class="sort-btn active" data-sort="date-desc">Newest</button>
-                <button type="button" class="sort-btn" data-sort="date-asc">Oldest</button>
-                <button type="button" class="sort-btn" data-sort="theme">By location</button>
-            </div>
-
-            <div class="gallery-grid" id="gallery-grid">
-            </div>
+            <div class="gallery-grid" id="gallery-grid"></div>
         </div>
     </section>
 
     <section id="contact" class="section contact-section">
         <div class="container">
             <div class="section-heading">
-                <h2 class="section-title">Contact</h2>
+                <p class="section-eyebrow">Contact</p>
+                <h2 class="section-title">Get in touch.</h2>
+                <p class="section-subtitle">Reach out by email or connect on academic and developer platforms.</p>
             </div>
 
-            <div class="contact-content">
-                <div class="contact-panel">
-                    <div class="contact-methods">
-                        <div class="contact-method">
-                            <span class="contact-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
-                            </span>
-                            <div>
-                                <strong>Email</strong>
-                                <p><a href="mailto:zhaodong.lyu@seu.edu.cn">zhaodong.lyu@seu.edu.cn</a></p>
-                            </div>
-                        </div>
-                        <div class="contact-method">
-                            <span class="contact-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3.5a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94ZM20.44 13.02c0-3.08-1.64-4.78-4.25-4.78-1.75 0-2.83.96-3.3 1.85h-.05V8.5H9.5c.04.95 0 11.5 0 11.5h3.38v-6.42c0-.34.03-.69.13-.93.27-.69.9-1.4 1.96-1.4 1.38 0 2.09 1.05 2.09 2.6V20h3.38v-6.98Z"/></svg>
-                            </span>
-                            <div>
-                                <strong>LinkedIn</strong>
-                                <p><a href="https://www.linkedin.com/in/zhaodong-lyu/" target="_blank" rel="noopener noreferrer">linkedin.com/in/zhaodong-lyu</a></p>
-                            </div>
-                        </div>
-                        <div class="contact-method">
-                            <span class="contact-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" focusable="false"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0ZM7.37 17.44H5.73V8.25h1.64v9.19Zm-.82-10.5a1.07 1.07 0 1 1 0-2.14 1.07 1.07 0 0 1 0 2.14Zm4.17 1.31h3.58c3.41 0 4.91 2.43 4.91 4.6 0 2.35-1.84 4.59-4.89 4.59h-3.6V8.25Zm1.64 1.48v6.23h1.81c2.58 0 3.35-1.96 3.35-3.12 0-1.88-1.2-3.11-3.41-3.11h-1.75Z"/></svg>
-                            </span>
-                            <div>
-                                <strong>ORCID</strong>
-                                <p><a href="https://orcid.org/0009-0007-7274-5625" target="_blank" rel="noopener noreferrer">0009-0007-7274-5625</a></p>
-                            </div>
-                        </div>
-                        <div class="contact-method">
-                            <span class="contact-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-                            </span>
-                            <div>
-                                <strong>GitHub</strong>
-                                <p><a href="https://github.com/zhaodong-lyu" target="_blank" rel="noopener noreferrer">github.com/zhaodong-lyu</a></p>
-                            </div>
-                        </div>
+            <div class="contact-grid">
+                <a class="contact-card" href="mailto:zhaodong.lyu@seu.edu.cn">
+                    <span class="contact-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+                    </span>
+                    <div class="contact-card-body">
+                        <strong>Email</strong>
+                        <p>zhaodong.lyu@seu.edu.cn</p>
                     </div>
-                </div>
+                    <span class="contact-chevron" aria-hidden="true">&rsaquo;</span>
+                </a>
+
+                <a class="contact-card" href="https://www.linkedin.com/in/zhaodong-lyu/" target="_blank" rel="noopener noreferrer">
+                    <span class="contact-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3.5a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94ZM20.44 13.02c0-3.08-1.64-4.78-4.25-4.78-1.75 0-2.83.96-3.3 1.85h-.05V8.5H9.5c.04.95 0 11.5 0 11.5h3.38v-6.42c0-.34.03-.69.13-.93.27-.69.9-1.4 1.96-1.4 1.38 0 2.09 1.05 2.09 2.6V20h3.38v-6.98Z"/></svg>
+                    </span>
+                    <div class="contact-card-body">
+                        <strong>LinkedIn</strong>
+                        <p>linkedin.com/in/zhaodong-lyu</p>
+                    </div>
+                    <span class="contact-chevron" aria-hidden="true">&rsaquo;</span>
+                </a>
+
+                <a class="contact-card" href="https://orcid.org/0009-0007-7274-5625" target="_blank" rel="noopener noreferrer">
+                    <span class="contact-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" focusable="false"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0ZM7.37 17.44H5.73V8.25h1.64v9.19Zm-.82-10.5a1.07 1.07 0 1 1 0-2.14 1.07 1.07 0 0 1 0 2.14Zm4.17 1.31h3.58c3.41 0 4.91 2.43 4.91 4.6 0 2.35-1.84 4.59-4.89 4.59h-3.6V8.25Zm1.64 1.48v6.23h1.81c2.58 0 3.35-1.96 3.35-3.12 0-1.88-1.2-3.11-3.41-3.11h-1.75Z"/></svg>
+                    </span>
+                    <div class="contact-card-body">
+                        <strong>ORCID</strong>
+                        <p>0009-0007-7274-5625</p>
+                    </div>
+                    <span class="contact-chevron" aria-hidden="true">&rsaquo;</span>
+                </a>
+
+                <a class="contact-card" href="https://github.com/zhaodong-lyu" target="_blank" rel="noopener noreferrer">
+                    <span class="contact-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                    </span>
+                    <div class="contact-card-body">
+                        <strong>GitHub</strong>
+                        <p>github.com/zhaodong-lyu</p>
+                    </div>
+                    <span class="contact-chevron" aria-hidden="true">&rsaquo;</span>
+                </a>
             </div>
         </div>
     </section>
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 Zhaodong Lyu. All Rights Reserved.</p>
+            <p>Copyright &copy; 2026 Zhaodong Lyu. All rights reserved.</p>
             <div class="social-links">
                 <a href="https://github.com/zhaodong-lyu" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
@@ -281,6 +409,6 @@
         <button type="button" class="lightbox-next" aria-label="Next photo">&#10095;</button>
     </div>
 
-    <script src="assets/js/script.js?v=20261201-webp"></script>
+    <script src="assets/js/script.js?v=20261201-apple"></script>
 </body>
 </html>

@@ -585,17 +585,23 @@ document.addEventListener('click', (e) => {
 });
 
 // ===== 标签页切换 =====
+function activateAcademicTab(tabName) {
+    const targetContent = tabName ? document.getElementById(tabName) : null;
+    if (!targetContent) return;
+
+    document.querySelectorAll('.tab-btn').forEach(b => {
+        const isActive = b.getAttribute('data-tab') === tabName;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', String(isActive));
+    });
+    document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.toggle('active', content.id === tabName);
+    });
+}
+
 document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-        const tabName = btn.getAttribute('data-tab');
-        const targetContent = tabName ? document.getElementById(tabName) : null;
-        if (!targetContent) return;
-
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-
-        btn.classList.add('active');
-        targetContent.classList.add('active');
+        activateAcademicTab(btn.getAttribute('data-tab'));
     });
 });
 
@@ -677,8 +683,14 @@ function renderGallery(photos) {
     if (!gallery) return;
     gallery.innerHTML = '';
 
+    const countEl = document.getElementById('photo-count');
+    if (countEl) {
+        const total = photos ? photos.length : 0;
+        countEl.textContent = `${total} ${total === 1 ? 'photo' : 'photos'}`;
+    }
+
     if (!photos || photos.length === 0) {
-        gallery.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 2rem;">No matching photos found</p>';
+        gallery.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--ink-muted);">No matching photos found</p>';
         return;
     }
 
@@ -850,6 +862,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (section && section.classList.contains('section')) {
                 e.preventDefault();
+                const tabTarget = this.getAttribute('data-tab-target');
+                if (sectionId === 'academic' && tabTarget) {
+                    activateAcademicTab(tabTarget);
+                }
                 navigateToSection(sectionId);
             }
         });
