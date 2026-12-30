@@ -916,8 +916,8 @@ const I18N = {
         'tab.publications': 'Publications',
         'tab.experience': 'Experience',
         'about.name': 'Zhaodong Lyu',
-        'about.p1': 'I am a dual-degree PhD student at Southeast University and Monash University, working on intelligent transportation and efficient computing systems.',
-        'about.p2': 'Previously, I received my B.S. in Communication Engineering from Hunan University in 2021 and my M.S. in Electrical Engineering from ShanghaiTech University in 2024.',
+        'about.p1': 'I am a dual-degree PhD student at Southeast University and Monash University.',
+        'about.p2': 'Previously, I received my M.S. in Electrical Engineering from ShanghaiTech University in 2024 and my B.S. in Communication Engineering from Hunan University in 2021.',
         'about.profile': 'Profile',
         'spec.name': 'Name',
         'spec.nameVal': 'Zhaodong Lyu (Jordon)',
@@ -954,7 +954,7 @@ const I18N = {
         'photo.oldest': 'Oldest',
         'photo.byLocation': 'Location',
         'contact.title': 'Contact',
-        'contact.subtitle': 'Reach out by email or connect on academic and developer platforms.',
+        'contact.subtitle': 'Reach out by email or find me on GitHub.',
         'contact.email': 'Email',
         'contact.linkedin': 'LinkedIn',
         'footer.copy': '© 2026 Zhaodong Lyu'
@@ -979,8 +979,8 @@ const I18N = {
         'tab.publications': '论文',
         'tab.experience': '经历',
         'about.name': '吕钊东',
-        'about.p1': '东南大学与莫纳什大学联合培养博士研究生，主要关注智能交通与高效计算系统。',
-        'about.p2': '此前于 2021 年获湖南大学通信工程学士学位，于 2024 年获上海科技大学电子工程硕士学位。',
+        'about.p1': '东南大学与莫纳什大学联合培养博士研究生。',
+        'about.p2': '此前于 2024 年获上海科技大学电子工程硕士学位，于 2021 年获湖南大学通信工程学士学位。',
         'about.profile': '基本信息',
         'spec.name': '姓名',
         'spec.nameVal': '吕钊东 (Jordon)',
@@ -1017,7 +1017,7 @@ const I18N = {
         'photo.oldest': '最早',
         'photo.byLocation': '按地点',
         'contact.title': '联系',
-        'contact.subtitle': '欢迎通过邮件联系，或在以下学术与代码平台找到我。',
+        'contact.subtitle': '欢迎通过邮件联系，或在 GitHub 找到我。',
         'contact.email': '邮箱',
         'contact.linkedin': '领英',
         'footer.copy': '© 2026 吕钊东'
@@ -1218,3 +1218,310 @@ function initHeroShowcase() {
 
 initHeroShowcase();
 applyLanguage(currentLang);
+
+
+// ===== Full-Page Antigravity Pixel Force-Field Background =====
+function initPixelForceField() {
+    const canvas = document.getElementById('pixel-field-bg');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const baseCanvas = document.createElement('canvas');
+    const baseCtx = baseCanvas.getContext('2d');
+    if (!baseCtx) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const RADIUS = 136;
+    const REST_COLOR = '#e2e5ec';
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let step = 16;
+    let offsetX = 0;
+    let offsetY = 0;
+    let cols = 0;
+    let rows = 0;
+    let count = 0;
+
+    let bx = new Float32Array(0);
+    let by = new Float32Array(0);
+    let px = new Float32Array(0);
+    let py = new Float32Array(0);
+    let vx = new Float32Array(0);
+    let vy = new Float32Array(0);
+    let angle = new Float32Array(0);
+    let energy = new Float32Array(0);
+    let activeFlag = new Uint8Array(0);
+    let activeList = [];
+
+    let hasPointer = false;
+    let lastPX = 0;
+    let lastPY = 0;
+    let rafId = 0;
+    let lastFrameTime = 0;
+    let resizeTimer = 0;
+
+    function buildGrid() {
+        width = Math.max(1, window.innerWidth);
+        height = Math.max(1, window.innerHeight);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        step = width < 720 ? 18 : 16;
+
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingEnabled = false;
+
+        baseCanvas.width = canvas.width;
+        baseCanvas.height = canvas.height;
+        baseCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        baseCtx.imageSmoothingEnabled = false;
+        baseCtx.clearRect(0, 0, width, height);
+
+        offsetX = (width % step) * 0.5 + step * 0.5;
+        offsetY = (height % step) * 0.5 + step * 0.5;
+        cols = Math.max(1, Math.ceil((width - offsetX) / step));
+        rows = Math.max(1, Math.ceil((height - offsetY) / step));
+        count = cols * rows;
+
+        bx = new Float32Array(count);
+        by = new Float32Array(count);
+        px = new Float32Array(count);
+        py = new Float32Array(count);
+        vx = new Float32Array(count);
+        vy = new Float32Array(count);
+        angle = new Float32Array(count);
+        energy = new Float32Array(count);
+        activeFlag = new Uint8Array(count);
+        activeList = [];
+
+        baseCtx.fillStyle = REST_COLOR;
+        let idx = 0;
+        for (let r = 0; r < rows; r++) {
+            const y = offsetY + r * step;
+            const ry = Math.round(y - 1);
+            for (let c = 0; c < cols; c++) {
+                const x = offsetX + c * step;
+                bx[idx] = x;
+                by[idx] = y;
+                px[idx] = x;
+                py[idx] = y;
+                baseCtx.fillRect(Math.round(x - 1), ry, 2, 2);
+                idx++;
+            }
+        }
+
+        drawStatic();
+    }
+
+    function drawStatic() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.drawImage(baseCanvas, 0, 0, width, height);
+    }
+
+    function scheduleFrame() {
+        if (rafId || document.hidden || reducedMotion.matches) return;
+        lastFrameTime = performance.now();
+        rafId = window.requestAnimationFrame(tick);
+    }
+
+    function tick(now) {
+        rafId = 0;
+        if (document.hidden || reducedMotion.matches) {
+            drawStatic();
+            return;
+        }
+
+        const rawDt = now - lastFrameTime;
+        lastFrameTime = now;
+        const dtScale = Math.max(0.5, Math.min(2, rawDt / 16.667));
+        const damp = Math.pow(0.84, dtScale);
+        const eDecay = Math.pow(0.92, dtScale);
+        const spring = 0.08 * dtScale;
+
+        ctx.clearRect(0, 0, width, height);
+        ctx.drawImage(baseCanvas, 0, 0, width, height);
+
+        for (let k = activeList.length - 1; k >= 0; k--) {
+            const i = activeList[k];
+            const homeX = bx[i];
+            const homeY = by[i];
+
+            // Clear the static resting dot under this energized particle
+            ctx.clearRect(Math.round(homeX - 1), Math.round(homeY - 1), 2, 2);
+
+            vx[i] += (homeX - px[i]) * spring;
+            vy[i] += (homeY - py[i]) * spring;
+            vx[i] *= damp;
+            vy[i] *= damp;
+            px[i] += vx[i] * dtScale;
+            py[i] += vy[i] * dtScale;
+            energy[i] *= eDecay;
+
+            const speed = Math.hypot(vx[i], vy[i]);
+            if (speed > 0.12) {
+                angle[i] = Math.atan2(vy[i], vx[i]);
+            }
+
+            const e = energy[i];
+            if (
+                e < 0.035 &&
+                Math.abs(px[i] - homeX) < 0.35 &&
+                Math.abs(py[i] - homeY) < 0.35 &&
+                speed < 0.08
+            ) {
+                px[i] = homeX;
+                py[i] = homeY;
+                vx[i] = 0;
+                vy[i] = 0;
+                energy[i] = 0;
+                activeFlag[i] = 0;
+                const lastIdx = activeList.length - 1;
+                activeList[k] = activeList[lastIdx];
+                activeList.pop();
+                ctx.globalAlpha = 1;
+                ctx.fillStyle = REST_COLOR;
+                ctx.fillRect(Math.round(homeX - 1), Math.round(homeY - 1), 2, 2);
+                continue;
+            }
+
+            let color = '#94a3b8';
+            if (e > 0.68) color = (i % 3 === 0) ? '#0891b2' : '#2563eb';
+            else if (e > 0.45) color = '#1e293b';
+            else if (e > 0.24) color = '#475569';
+
+            ctx.globalAlpha = 0.88;
+            ctx.fillStyle = color;
+
+            const subCount = e > 0.52 ? 3 : 2;
+            const subSize = e > 0.62 ? 3 : 2;
+            const stepDist = e > 0.52 ? 3.2 : 2.6;
+            const cosA = Math.cos(angle[i]);
+            const sinA = Math.sin(angle[i]);
+            const half = (subCount - 1) * 0.5;
+            const cx = px[i];
+            const cy = py[i];
+
+            for (let s = 0; s < subCount; s++) {
+                const t = (s - half) * stepDist;
+                const sx = Math.round((cx + cosA * t) / 2) * 2 - 1;
+                const sy = Math.round((cy + sinA * t) / 2) * 2 - 1;
+                ctx.fillRect(sx, sy, subSize, subSize);
+            }
+        }
+
+        ctx.globalAlpha = 1;
+        if (activeList.length > 0) {
+            rafId = window.requestAnimationFrame(tick);
+        }
+    }
+
+    function applyImpulse(e) {
+        if (reducedMotion.matches || document.body.classList.contains('lightbox-open')) {
+            hasPointer = false;
+            return;
+        }
+        const mx = e.clientX;
+        const my = e.clientY;
+        let mvx = 0;
+        let mvy = 0;
+        if (hasPointer) {
+            mvx = mx - lastPX;
+            mvy = my - lastPY;
+        }
+        hasPointer = true;
+        lastPX = mx;
+        lastPY = my;
+
+        const rawSpeed = Math.hypot(mvx, mvy);
+        if (rawSpeed > 30) {
+            const s = 30 / rawSpeed;
+            mvx *= s;
+            mvy *= s;
+        }
+        const speed = Math.min(rawSpeed, 30);
+        const dirX = speed > 0.2 ? mvx / speed : 1;
+        const dirY = speed > 0.2 ? mvy / speed : 0;
+
+        const minCol = Math.max(0, Math.floor((mx - RADIUS - offsetX) / step));
+        const maxCol = Math.min(cols - 1, Math.ceil((mx + RADIUS - offsetX) / step));
+        const minRow = Math.max(0, Math.floor((my - RADIUS - offsetY) / step));
+        const maxRow = Math.min(rows - 1, Math.ceil((my + RADIUS - offsetY) / step));
+
+        let woke = false;
+        for (let r = minRow; r <= maxRow; r++) {
+            const rowOff = r * cols;
+            for (let c = minCol; c <= maxCol; c++) {
+                const i = rowOff + c;
+                const dx = px[i] - mx;
+                const dy = py[i] - my;
+                const dist = Math.hypot(dx, dy);
+                if (dist >= RADIUS || dist < 0.01) continue;
+
+                const f = 1 - dist / RADIUS;
+                const ff = f * f;
+                const rep = ff * 2.9;
+                const align = ff * Math.min(speed, 24) * 0.24;
+                vx[i] += (dx / dist) * rep + dirX * align;
+                vy[i] += (dy / dist) * rep + dirY * align;
+                const boost = ff * Math.min(1, 0.38 + speed * 0.045);
+                if (boost > energy[i]) energy[i] = boost;
+
+                if (!activeFlag[i]) {
+                    activeFlag[i] = 1;
+                    activeList.push(i);
+                }
+                woke = true;
+            }
+        }
+
+        if (woke) scheduleFrame();
+    }
+
+    window.addEventListener('pointermove', applyImpulse, { passive: true });
+    window.addEventListener('pointerdown', applyImpulse, { passive: true });
+    window.addEventListener('pointerleave', () => { hasPointer = false; }, { passive: true });
+
+    window.addEventListener('resize', () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+            if (rafId) {
+                window.cancelAnimationFrame(rafId);
+                rafId = 0;
+            }
+            buildGrid();
+        }, 120);
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden && rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+        } else if (!document.hidden && activeList.length > 0) {
+            scheduleFrame();
+        }
+    });
+
+    if (typeof reducedMotion.addEventListener === 'function') {
+        reducedMotion.addEventListener('change', () => {
+            if (reducedMotion.matches && rafId) {
+                window.cancelAnimationFrame(rafId);
+                rafId = 0;
+            }
+            activeList = [];
+            activeFlag.fill(0);
+            vx.fill(0);
+            vy.fill(0);
+            energy.fill(0);
+            px.set(bx);
+            py.set(by);
+            drawStatic();
+        });
+    }
+
+    buildGrid();
+}
+
+initPixelForceField();
