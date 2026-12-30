@@ -1165,7 +1165,58 @@ function initHeroShowcase() {
     if (!imgLeft || !imgRight || featuredHeroPairs.length === 0) return;
 
     const allFeaturedPhotos = featuredHeroPairs.flatMap(pair => [pair.left, pair.right]);
+    const retainedImages = [];
+    const decodePromises = new Map();
+    const readyUrls = new Set();
     let pairIndex = 0;
+    let switchSeq = 0;
+    let switchTimer = 0;
+
+    function ensureDecoded(relativePath) {
+        const url = resolveImageUrl(relativePath);
+        if (decodePromises.has(url)) return decodePromises.get(url);
+
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = url;
+        retainedImages.push(img);
+
+        const ready = (typeof img.decode === 'function'
+            ? img.decode()
+            : new Promise((resolve) => {
+                if (img.complete) {
+                    resolve();
+                    return;
+                }
+                img.addEventListener('load', resolve, { once: true });
+                img.addEventListener('error', resolve, { once: true });
+            })
+        ).catch(() => {}).then(() => {
+            readyUrls.add(url);
+        });
+
+        decodePromises.set(url, ready);
+        return ready;
+    }
+
+    function warmAllHeroPairs() {
+        const total = featuredHeroPairs.length;
+        const order = [];
+        const addIndex = (i) => {
+            const idx = (i + total) % total;
+            if (!order.includes(idx)) order.push(idx);
+        };
+        addIndex(pairIndex + 1);
+        addIndex(pairIndex - 1);
+        for (let i = 0; i < total; i++) addIndex(i);
+
+        order.forEach((idx) => {
+            const pair = featuredHeroPairs[idx];
+            if (!pair) return;
+            ensureDecoded(pair.left.image);
+            ensureDecoded(pair.right.image);
+        });
+    }
 
     function updateCaptionOnly() {
         const pair = featuredHeroPairs[pairIndex];
@@ -1177,24 +1228,56 @@ function initHeroShowcase() {
 
     function renderHeroPair(animate = true) {
         const pair = featuredHeroPairs[pairIndex];
-        const applyUpdate = () => {
-            imgLeft.src = resolveImageUrl(pair.left.image);
-            imgLeft.alt = pair.left.alt;
-            imgRight.src = resolveImageUrl(pair.right.image);
-            imgRight.alt = pair.right.alt;
-            updateCaptionOnly();
-            if (count) count.textContent = `${pairIndex + 1} / ${featuredHeroPairs.length}`;
-            imgLeft.classList.remove('is-switching');
-            imgRight.classList.remove('is-switching');
-        };
+        if (!pair) return;
+        const seq = ++switchSeq;
+        window.clearTimeout(switchTimer);
+
+        // Update caption and counter immediately for crisp 0ms feedback
+        updateCaptionOnly();
+        if (count) count.textContent = `${pairIndex + 1} / ${featuredHeroPairs.length}`;
+
+        const leftUrl = resolveImageUrl(pair.left.image);
+        const rightUrl = resolveImageUrl(pair.right.image);
 
         if (!animate) {
-            applyUpdate();
+            imgLeft.src = leftUrl;
+            imgLeft.alt = pair.left.alt;
+            imgRight.src = rightUrl;
+            imgRight.alt = pair.right.alt;
+            imgLeft.classList.remove('is-switching');
+            imgRight.classList.remove('is-switching');
             return;
         }
+
+        const commitImages = () => {
+            if (seq !== switchSeq) return;
+            imgLeft.src = leftUrl;
+            imgLeft.alt = pair.left.alt;
+            imgRight.src = rightUrl;
+            imgRight.alt = pair.right.alt;
+            window.requestAnimationFrame(() => {
+                if (seq !== switchSeq) return;
+                imgLeft.classList.remove('is-switching');
+                imgRight.classList.remove('is-switching');
+            });
+        };
+
         imgLeft.classList.add('is-switching');
         imgRight.classList.add('is-switching');
-        window.setTimeout(applyUpdate, 110);
+
+        if (readyUrls.has(leftUrl) && readyUrls.has(rightUrl)) {
+            switchTimer = window.setTimeout(commitImages, 55);
+            return;
+        }
+
+        const minFade = new Promise((resolve) => {
+            switchTimer = window.setTimeout(resolve, 55);
+        });
+        const decoded = Promise.race([
+            Promise.all([ensureDecoded(pair.left.image), ensureDecoded(pair.right.image)]),
+            new Promise((resolve) => window.setTimeout(resolve, 1500))
+        ]);
+        Promise.all([minFade, decoded]).then(commitImages);
     }
 
     function stepHero(delta, event) {
@@ -1214,6 +1297,15 @@ function initHeroShowcase() {
     });
 
     renderHeroPair(false);
+
+    // Pre-decode current pair right away, then warm all remaining pairs when idle
+    ensureDecoded(featuredHeroPairs[0].left.image);
+    ensureDecoded(featuredHeroPairs[0].right.image);
+    if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(warmAllHeroPairs, { timeout: 300 });
+    } else {
+        window.setTimeout(warmAllHeroPairs, 120);
+    }
 }
 
 initHeroShowcase();
