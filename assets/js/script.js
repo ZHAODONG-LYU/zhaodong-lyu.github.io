@@ -505,6 +505,696 @@ const photographyData = [
         thumb: "assets/images/photography/thumbs/DSC01166.webp",
         image: "assets/images/photography/webp/DSC01166.webp"
     },
+    {
+        id: 51,
+        title: "DSC01268",
+        theme: "Singapore",
+        date: "2024-05-19",
+        year: 2024,
+        month: 5,
+        thumb: "assets/images/photography/thumbs/DSC01268.webp",
+        image: "assets/images/photography/webp/DSC01268.webp"
+    },
+    {
+        id: 52,
+        title: "IMG_1426",
+        theme: "Singapore",
+        date: "2024-05-19",
+        year: 2024,
+        month: 5,
+        thumb: "assets/images/photography/thumbs/IMG_1426.webp",
+        image: "assets/images/photography/webp/IMG_1426.webp"
+    },
+    {
+        id: 53,
+        title: "DSC01417",
+        theme: "Singapore",
+        date: "2024-05-20",
+        year: 2024,
+        month: 5,
+        thumb: "assets/images/photography/thumbs/DSC01417.webp",
+        image: "assets/images/photography/webp/DSC01417.webp"
+    },
+    {
+        id: 54,
+        title: "DSC01429",
+        theme: "Singapore",
+        date: "2024-05-20",
+        year: 2024,
+        month: 5,
+        thumb: "assets/images/photography/thumbs/DSC01429.webp",
+        image: "assets/images/photography/webp/DSC01429.webp"
+    },
+    {
+        id: 55,
+        title: "IMG_2044",
+        theme: "Singapore",
+        date: "2024-05-23",
+        year: 2024,
+        month: 5,
+        thumb: "assets/images/photography/thumbs/IMG_2044.webp",
+        image: "assets/images/photography/webp/IMG_2044.webp"
+    },
+    {
+        id: 56,
+        title: "IMG_2049",
+        theme: "Singapore",
+        date: "2024-05-23",
+        year: 2024,
+        month: 5,
+        thumb: "assets/images/photography/thumbs/IMG_2049.webp",
+        image: "assets/images/photography/webp/IMG_2049.webp"
+    },
+    {
+        id: 57,
+        title: "59121718034434_.pic_hd",
+        theme: "Shanghai",
+        date: "2024-06-10",
+        year: 2024,
+        month: 6,
+        thumb: "assets/images/photography/thumbs/59121718034434_.pic_hd.webp",
+        image: "assets/images/photography/webp/59121718034434_.pic_hd.webp"
+    },
+    {
+        id: 58,
+        title: "DSC01541",
+        theme: "Shanghai",
+        date: "2024-06-10",
+        year: 2024,
+        month: 6,
+        thumb: "assets/images/photography/thumbs/DSC01541.webp",
+        image: "assets/images/photography/webp/DSC01541.webp"
+    },
+    {
+        id: 59,
+        title: "DSC01606",
+        theme: "Shanghai",
+        date: "2024-07-04",
+        year: 2024,
+        month: 7,
+        thumb: "assets/images/photography/thumbs/DSC01606.webp",
+        image: "assets/images/photography/webp/DSC01606.webp"
+    },
+    {
+        id: 60,
+        title: "DSC01607",
+        theme: "Shanghai",
+        date: "2024-07-04",
+        year: 2024,
+        month: 7,
+        thumb: "assets/images/photography/thumbs/DSC01607.webp",
+        image: "assets/images/photography/webp/DSC01607.webp"
+    },
+    {
+        id: 61,
+        title: "DSC02239",
+        theme: "Shanghai",
+        date: "2024-09-13",
+        year: 2024,
+        month: 9,
+        thumb: "assets/images/photography/thumbs/DSC02239.webp",
+        image: "assets/images/photography/webp/DSC02239.webp"
+    },
+    {
+        id: 62,
+        title: "DSC02254",
+        theme: "Shanghai",
+        date: "2024-09-14",
+        year: 2024,
+        month: 9,
+        thumb: "assets/images/photography/thumbs/DSC02254.webp",
+        image: "assets/images/photography/webp/DSC02254.webp"
+    },
+    {
+        id: 63,
+        title: "DSC02303",
+        theme: "Shanghai",
+        date: "2024-09-17",
+        year: 2024,
+        month: 9,
+        thumb: "assets/images/photography/thumbs/DSC02303.webp",
+        image: "assets/images/photography/webp/DSC02303.webp"
+    },
+    {
+        id: 64,
+        title: "DSC02349",
+        theme: "Shanghai",
+        date: "2024-09-17",
+        year: 2024,
+        month: 9,
+        thumb: "assets/images/photography/thumbs/DSC02349.webp",
+        image: "assets/images/photography/webp/DSC02349.webp"
+    },
+    {
+        id: 65,
+        title: "DSC02362",
+        theme: "Shanghai",
+        date: "2024-09-17",
+        year: 2024,
+        month: 9,
+        thumb: "assets/images/photography/thumbs/DSC02362.webp",
+        image: "assets/images/photography/webp/DSC02362.webp"
+    },
+    {
+        id: 66,
+        title: "DSC02367",
+        theme: "Shanghai",
+        date: "2024-09-17",
+        year: 2024,
+        month: 9,
+        thumb: "assets/images/photography/thumbs/DSC02367.webp",
+        image: "assets/images/photography/webp/DSC02367.webp"
+    },
+    {
+        id: 67,
+        title: "IMG_3381",
+        theme: "Shanghai",
+        date: "2024-10-02",
+        year: 2024,
+        month: 10,
+        thumb: "assets/images/photography/thumbs/IMG_3381.webp",
+        image: "assets/images/photography/webp/IMG_3381.webp"
+    },
+    {
+        id: 68,
+        title: "DSC02600",
+        theme: "Shanghai",
+        date: "2024-10-04",
+        year: 2024,
+        month: 10,
+        thumb: "assets/images/photography/thumbs/DSC02600.webp",
+        image: "assets/images/photography/webp/DSC02600.webp"
+    },
+    {
+        id: 69,
+        title: "DSC02613",
+        theme: "Shanghai",
+        date: "2024-10-04",
+        year: 2024,
+        month: 10,
+        thumb: "assets/images/photography/thumbs/DSC02613.webp",
+        image: "assets/images/photography/webp/DSC02613.webp"
+    },
+    {
+        id: 70,
+        title: "DSC02621",
+        theme: "Shanghai",
+        date: "2024-10-04",
+        year: 2024,
+        month: 10,
+        thumb: "assets/images/photography/thumbs/DSC02621.webp",
+        image: "assets/images/photography/webp/DSC02621.webp"
+    },
+    {
+        id: 71,
+        title: "DSC02628",
+        theme: "Shanghai",
+        date: "2024-10-04",
+        year: 2024,
+        month: 10,
+        thumb: "assets/images/photography/thumbs/DSC02628.webp",
+        image: "assets/images/photography/webp/DSC02628.webp"
+    },
+    {
+        id: 72,
+        title: "DSC02655",
+        theme: "Shanghai",
+        date: "2024-10-04",
+        year: 2024,
+        month: 10,
+        thumb: "assets/images/photography/thumbs/DSC02655.webp",
+        image: "assets/images/photography/webp/DSC02655.webp"
+    },
+    {
+        id: 73,
+        title: "IMG_3394",
+        theme: "Shanghai",
+        date: "2024-10-04",
+        year: 2024,
+        month: 10,
+        thumb: "assets/images/photography/thumbs/IMG_3394.webp",
+        image: "assets/images/photography/webp/IMG_3394.webp"
+    },
+    {
+        id: 74,
+        title: "IMG_3395",
+        theme: "Shanghai",
+        date: "2024-10-04",
+        year: 2024,
+        month: 10,
+        thumb: "assets/images/photography/thumbs/IMG_3395.webp",
+        image: "assets/images/photography/webp/IMG_3395.webp"
+    },
+    {
+        id: 75,
+        title: "IMG_3396",
+        theme: "Shanghai",
+        date: "2024-10-04",
+        year: 2024,
+        month: 10,
+        thumb: "assets/images/photography/thumbs/IMG_3396.webp",
+        image: "assets/images/photography/webp/IMG_3396.webp"
+    },
+    {
+        id: 76,
+        title: "IMG_0398",
+        theme: "Hainan",
+        date: "2024-11-30",
+        year: 2024,
+        month: 11,
+        thumb: "assets/images/photography/thumbs/IMG_0398.webp",
+        image: "assets/images/photography/webp/IMG_0398.webp"
+    },
+    {
+        id: 77,
+        title: "IMG_0401",
+        theme: "Hainan",
+        date: "2024-11-30",
+        year: 2024,
+        month: 11,
+        thumb: "assets/images/photography/thumbs/IMG_0401.webp",
+        image: "assets/images/photography/webp/IMG_0401.webp"
+    },
+    {
+        id: 78,
+        title: "IMG_3848",
+        theme: "Hainan",
+        date: "2024-11-30",
+        year: 2024,
+        month: 11,
+        thumb: "assets/images/photography/thumbs/IMG_3848.webp",
+        image: "assets/images/photography/webp/IMG_3848.webp"
+    },
+    {
+        id: 79,
+        title: "IMG_4019",
+        theme: "Hainan",
+        date: "2024-12-04",
+        year: 2024,
+        month: 12,
+        thumb: "assets/images/photography/thumbs/IMG_4019.webp",
+        image: "assets/images/photography/webp/IMG_4019.webp"
+    },
+    {
+        id: 80,
+        title: "IMG_4062",
+        theme: "Hainan",
+        date: "2024-12-04",
+        year: 2024,
+        month: 12,
+        thumb: "assets/images/photography/thumbs/IMG_4062.webp",
+        image: "assets/images/photography/webp/IMG_4062.webp"
+    },
+    {
+        id: 81,
+        title: "_SDI0186",
+        theme: "Jiangsu",
+        date: "2024-12-30",
+        year: 2024,
+        month: 12,
+        thumb: "assets/images/photography/thumbs/_SDI0186.webp",
+        image: "assets/images/photography/webp/_SDI0186.webp"
+    },
+    {
+        id: 82,
+        title: "_SDI0193",
+        theme: "Jiangsu",
+        date: "2024-12-30",
+        year: 2024,
+        month: 12,
+        thumb: "assets/images/photography/thumbs/_SDI0193.webp",
+        image: "assets/images/photography/webp/_SDI0193.webp"
+    },
+    {
+        id: 83,
+        title: "_SDI0213",
+        theme: "Jiangsu",
+        date: "2024-12-30",
+        year: 2024,
+        month: 12,
+        thumb: "assets/images/photography/thumbs/_SDI0213.webp",
+        image: "assets/images/photography/webp/_SDI0213.webp"
+    },
+    {
+        id: 84,
+        title: "_SDI0336",
+        theme: "Shanghai",
+        date: "2024-12-31",
+        year: 2024,
+        month: 12,
+        thumb: "assets/images/photography/thumbs/_SDI0336.webp",
+        image: "assets/images/photography/webp/_SDI0336.webp"
+    },
+    {
+        id: 85,
+        title: "_SDI0620",
+        theme: "Jiangsu",
+        date: "2025-03-22",
+        year: 2025,
+        month: 3,
+        thumb: "assets/images/photography/thumbs/_SDI0620.webp",
+        image: "assets/images/photography/webp/_SDI0620.webp"
+    },
+    {
+        id: 86,
+        title: "_SDI0623",
+        theme: "Jiangsu",
+        date: "2025-03-22",
+        year: 2025,
+        month: 3,
+        thumb: "assets/images/photography/thumbs/_SDI0623.webp",
+        image: "assets/images/photography/webp/_SDI0623.webp"
+    },
+    {
+        id: 87,
+        title: "_SDI0689",
+        theme: "Shanghai",
+        date: "2025-06-01",
+        year: 2025,
+        month: 6,
+        thumb: "assets/images/photography/thumbs/_SDI0689.webp",
+        image: "assets/images/photography/webp/_SDI0689.webp"
+    },
+    {
+        id: 88,
+        title: "IMG_5378",
+        theme: "Jiangsu",
+        date: "2025-06-26",
+        year: 2025,
+        month: 6,
+        thumb: "assets/images/photography/thumbs/IMG_5378.webp",
+        image: "assets/images/photography/webp/IMG_5378.webp"
+    },
+    {
+        id: 89,
+        title: "IMG_5498",
+        theme: "Jiangsu",
+        date: "2025-07-27",
+        year: 2025,
+        month: 7,
+        thumb: "assets/images/photography/thumbs/IMG_5498.webp",
+        image: "assets/images/photography/webp/IMG_5498.webp"
+    },
+    {
+        id: 90,
+        title: "SDIM0018",
+        theme: "Jiangsu",
+        date: "2025-11-12",
+        year: 2025,
+        month: 11,
+        thumb: "assets/images/photography/thumbs/SDIM0018.webp",
+        image: "assets/images/photography/webp/SDIM0018.webp"
+    },
+    {
+        id: 91,
+        title: "FP000166",
+        theme: "Jiangsu",
+        date: "2025-12-15",
+        year: 2025,
+        month: 12,
+        thumb: "assets/images/photography/thumbs/FP000166.webp",
+        image: "assets/images/photography/webp/FP000166.webp"
+    },
+    {
+        id: 92,
+        title: "FP000227",
+        theme: "Anhui",
+        date: "2026-02-08",
+        year: 2026,
+        month: 2,
+        thumb: "assets/images/photography/thumbs/FP000227.webp",
+        image: "assets/images/photography/webp/FP000227.webp"
+    },
+    {
+        id: 93,
+        title: "FP000236",
+        theme: "Anhui",
+        date: "2026-02-08",
+        year: 2026,
+        month: 2,
+        thumb: "assets/images/photography/thumbs/FP000236.webp",
+        image: "assets/images/photography/webp/FP000236.webp"
+    },
+    {
+        id: 94,
+        title: "FP000245",
+        theme: "Anhui",
+        date: "2026-02-08",
+        year: 2026,
+        month: 2,
+        thumb: "assets/images/photography/thumbs/FP000245.webp",
+        image: "assets/images/photography/webp/FP000245.webp"
+    },
+    {
+        id: 95,
+        title: "FP000363",
+        theme: "Jiangsu",
+        date: "2026-03-13",
+        year: 2026,
+        month: 3,
+        thumb: "assets/images/photography/thumbs/FP000363.webp",
+        image: "assets/images/photography/webp/FP000363.webp"
+    },
+    {
+        id: 96,
+        title: "FP000378",
+        theme: "Jiangsu",
+        date: "2026-03-13",
+        year: 2026,
+        month: 3,
+        thumb: "assets/images/photography/thumbs/FP000378.webp",
+        image: "assets/images/photography/webp/FP000378.webp"
+    },
+    {
+        id: 97,
+        title: "F7F4CD89448E1E55783E0A12C9618048",
+        theme: "Jiangsu",
+        date: "2026-03-28",
+        year: 2026,
+        month: 3,
+        thumb: "assets/images/photography/thumbs/F7F4CD89448E1E55783E0A12C9618048.webp",
+        image: "assets/images/photography/webp/F7F4CD89448E1E55783E0A12C9618048.webp"
+    },
+    {
+        id: 98,
+        title: "IMG_2255",
+        theme: "Henan",
+        date: "2026-06-01",
+        year: 2026,
+        month: 6,
+        thumb: "assets/images/photography/thumbs/IMG_2255.webp",
+        image: "assets/images/photography/webp/IMG_2255.webp"
+    },
+    {
+        id: 99,
+        title: "IMG_2505",
+        theme: "Jiangsu",
+        date: "2026-07-05",
+        year: 2026,
+        month: 7,
+        thumb: "assets/images/photography/thumbs/IMG_2505.webp",
+        image: "assets/images/photography/webp/IMG_2505.webp"
+    },
+    {
+        id: 100,
+        title: "IMG_2517",
+        theme: "Jiangsu",
+        date: "2026-07-05",
+        year: 2026,
+        month: 7,
+        thumb: "assets/images/photography/thumbs/IMG_2517.webp",
+        image: "assets/images/photography/webp/IMG_2517.webp"
+    },
+    {
+        id: 101,
+        title: "IMG_2518",
+        theme: "Jiangsu",
+        date: "2026-07-05",
+        year: 2026,
+        month: 7,
+        thumb: "assets/images/photography/thumbs/IMG_2518.webp",
+        image: "assets/images/photography/webp/IMG_2518.webp"
+    },
+    {
+        id: 102,
+        title: "FP000530",
+        theme: "Jiangsu",
+        date: "2026-07-24",
+        year: 2026,
+        month: 7,
+        thumb: "assets/images/photography/thumbs/FP000530.webp",
+        image: "assets/images/photography/webp/FP000530.webp"
+    },
+    {
+        id: 103,
+        title: "FP000540",
+        theme: "Hainan",
+        date: "2026-07-31",
+        year: 2026,
+        month: 7,
+        thumb: "assets/images/photography/thumbs/FP000540.webp",
+        image: "assets/images/photography/webp/FP000540.webp"
+    },
+    {
+        id: 104,
+        title: "FP000551",
+        theme: "Jiangsu",
+        date: "2026-07-31",
+        year: 2026,
+        month: 7,
+        thumb: "assets/images/photography/thumbs/FP000551.webp",
+        image: "assets/images/photography/webp/FP000551.webp"
+    },
+    {
+        id: 105,
+        title: "FP000577",
+        theme: "Jiangsu",
+        date: "2026-07-31",
+        year: 2026,
+        month: 7,
+        thumb: "assets/images/photography/thumbs/FP000577.webp",
+        image: "assets/images/photography/webp/FP000577.webp"
+    },
+    {
+        id: 106,
+        title: "FP000614",
+        theme: "Jiangsu",
+        date: "2026-07-31",
+        year: 2026,
+        month: 7,
+        thumb: "assets/images/photography/thumbs/FP000614.webp",
+        image: "assets/images/photography/webp/FP000614.webp"
+    },
+    {
+        id: 107,
+        title: "FP000634",
+        theme: "Shandong",
+        date: "2026-08-15",
+        year: 2026,
+        month: 8,
+        thumb: "assets/images/photography/thumbs/FP000634.webp",
+        image: "assets/images/photography/webp/FP000634.webp"
+    },
+    {
+        id: 108,
+        title: "FP000646",
+        theme: "Shandong",
+        date: "2026-08-15",
+        year: 2026,
+        month: 8,
+        thumb: "assets/images/photography/thumbs/FP000646.webp",
+        image: "assets/images/photography/webp/FP000646.webp"
+    },
+    {
+        id: 109,
+        title: "FP000655",
+        theme: "Shandong",
+        date: "2026-08-15",
+        year: 2026,
+        month: 8,
+        thumb: "assets/images/photography/thumbs/FP000655.webp",
+        image: "assets/images/photography/webp/FP000655.webp"
+    },
+    {
+        id: 110,
+        title: "FP000673",
+        theme: "Jiangsu",
+        date: "2026-10-07",
+        year: 2026,
+        month: 10,
+        thumb: "assets/images/photography/thumbs/FP000673.webp",
+        image: "assets/images/photography/webp/FP000673.webp"
+    },
+    {
+        id: 111,
+        title: "FP000714",
+        theme: "Jiangsu",
+        date: "2026-11-18",
+        year: 2026,
+        month: 11,
+        thumb: "assets/images/photography/thumbs/FP000714.webp",
+        image: "assets/images/photography/webp/FP000714.webp"
+    },
+    {
+        id: 112,
+        title: "IMG_3641",
+        theme: "Jiangsu",
+        date: "2026-11-19",
+        year: 2026,
+        month: 11,
+        thumb: "assets/images/photography/thumbs/IMG_3641.webp",
+        image: "assets/images/photography/webp/IMG_3641.webp"
+    },
+    {
+        id: 113,
+        title: "FP000751",
+        theme: "Jiangsu",
+        date: "2026-11-21",
+        year: 2026,
+        month: 11,
+        thumb: "assets/images/photography/thumbs/FP000751.webp",
+        image: "assets/images/photography/webp/FP000751.webp"
+    },
+    {
+        id: 114,
+        title: "FP000794",
+        theme: "Jiangsu",
+        date: "2026-11-28",
+        year: 2026,
+        month: 11,
+        thumb: "assets/images/photography/thumbs/FP000794.webp",
+        image: "assets/images/photography/webp/FP000794.webp"
+    },
+    {
+        id: 115,
+        title: "FP000801",
+        theme: "Jiangsu",
+        date: "2026-11-28",
+        year: 2026,
+        month: 11,
+        thumb: "assets/images/photography/thumbs/FP000801.webp",
+        image: "assets/images/photography/webp/FP000801.webp"
+    },
+    {
+        id: 116,
+        title: "FP000813",
+        theme: "Jiangsu",
+        date: "2026-11-28",
+        year: 2026,
+        month: 11,
+        thumb: "assets/images/photography/thumbs/FP000813.webp",
+        image: "assets/images/photography/webp/FP000813.webp"
+    },
+    {
+        id: 117,
+        title: "IMG_3794",
+        theme: "Jiangsu",
+        date: "2026-12-01",
+        year: 2026,
+        month: 12,
+        thumb: "assets/images/photography/thumbs/IMG_3794.webp",
+        image: "assets/images/photography/webp/IMG_3794.webp"
+    },
+    {
+        id: 118,
+        title: "IMG_4135",
+        theme: "Jiangsu",
+        date: "2027-01-01",
+        year: 2027,
+        month: 1,
+        thumb: "assets/images/photography/thumbs/IMG_4135.webp",
+        image: "assets/images/photography/webp/IMG_4135.webp"
+    },
+    {
+        id: 119,
+        title: "IMG_4195",
+        theme: "Jiangsu",
+        date: "2027-01-01",
+        year: 2027,
+        month: 1,
+        thumb: "assets/images/photography/thumbs/IMG_4195.webp",
+        image: "assets/images/photography/webp/IMG_4195.webp"
+    },
 ];
 
 // ===== 导航和部分切换 =====

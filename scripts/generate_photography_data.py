@@ -69,10 +69,19 @@ def get_existing_metadata_from_script_js() -> dict[str, dict[str, str]]:
         meta: dict[str, str] = {}
         title_m = re.search(r'title\s*:\s*(["\'])(.*?)\1', body)
         theme_m = re.search(r'theme\s*:\s*(["\'])(.*?)\1', body)
+        date_m = re.search(r'date\s*:\s*(["\'])(.*?)\1', body)
+        year_m = re.search(r'year\s*:\s*(\d+)', body)
+        month_m = re.search(r'month\s*:\s*(\d+)', body)
         if title_m:
             meta["title"] = title_m.group(2)
         if theme_m:
             meta["theme"] = theme_m.group(2)
+        if date_m:
+            meta["date"] = date_m.group(2)
+        if year_m:
+            meta["year"] = int(year_m.group(1))
+        if month_m:
+            meta["month"] = int(month_m.group(1))
         existing[image_path] = meta
         existing[Path(image_path).stem] = meta
     return existing
@@ -199,6 +208,40 @@ def build_entries(
             "thumb": rel_thumb if thumb_path.exists() or generate_webp else rel_source,
             "image": rel_webp if webp_path.exists() or generate_webp else rel_source,
         })
+
+    if WEBP_DIR.exists():
+        for webp_file in sorted(WEBP_DIR.glob("*.webp"), key=lambda p: p.name):
+            if webp_file.stem in valid_stems:
+                continue
+            valid_stems.add(webp_file.stem)
+            rel_webp = str(webp_file.relative_to(ROOT)).replace("\\", "/")
+            thumb_path = THUMB_DIR / f"{webp_file.stem}.webp"
+            rel_thumb = str(thumb_path.relative_to(ROOT)).replace("\\", "/")
+            prev = existing.get(rel_webp) or existing.get(webp_file.stem) or {}
+
+            date_str = prev.get("date")
+            year = prev.get("year")
+            month = prev.get("month")
+            if not (date_str and year and month):
+                date_info = get_exif_date(webp_file)
+                if not date_info:
+                    continue
+                date_str, year, month = date_info
+
+            entries.append({
+                "id": len(entries) + 1,
+                "title": prev.get("title") or webp_file.stem,
+                "theme": theme if force_theme else (prev.get("theme") or "Unknown"),
+                "date": date_str,
+                "year": int(year),
+                "month": int(month),
+                "thumb": rel_thumb if thumb_path.exists() else rel_webp,
+                "image": rel_webp,
+            })
+
+    entries.sort(key=lambda x: (x["date"], x["title"]))
+    for idx, item in enumerate(entries, start=1):
+        item["id"] = idx
 
     if generate_webp:
         cleanup_orphaned_webp(valid_stems)
